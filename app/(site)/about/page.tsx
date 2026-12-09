@@ -52,10 +52,18 @@ const jobs = [
 
 const recognition = [
   '$3,000+ raised in equity-free funding for Precision, from Meta, Nithub, TechCabal Moonshot, Brave and OFO',
-  'Featured in TechCabal and Zikoko, and by Meta',
-  'Winner, Hack4Health by Meta and Nithub (2025)',
+  'Top 20, TechCabal Battlefield at Moonshot 2025',
   'First Runner-Up, Nithub Innovation Fair 2026',
+  '2nd Runner-Up of 10 teams, Nithub × Meta Hack for Health 2025',
+  'Spotlight talk on Precision, CoGSAYR Africa Summit',
   'Selected for Paystack SMB Launchpad (Cohort 1), Nithub Accelerator, Brave Fellowship, TechCabal Moonshot and OFO Founder Fellowship',
+]
+
+const press = [
+  { label: 'TechCabal', href: 'https://techcabal.com/2025/06/12/student-startups-solving-real-problems/' },
+  { label: 'Techsoma', href: 'https://techsoma.africa/6-locally-built-digital-tools-solving-real-nigerian-problems/' },
+  { label: 'Zikoko', href: 'https://www.zikoko.com/her/talk-true-how-much-sunscreen-do-we-really-need/' },
+  { label: 'UNILAG', href: 'https://unilag.edu.ng/project-theia-wins-nithub-x-meta-hack-for-health-hackathon/' },
 ]
 
 export default function AboutPage() {
@@ -108,9 +116,21 @@ export default function AboutPage() {
         </div>
 
         <div className={s.row}>
+          <dt>press</dt>
+          <dd className={s.links}>
+            {press.map((p) => (
+              <a key={p.href} className="pill" href={p.href} target="_blank" rel="noopener noreferrer">
+                {p.label} ↗
+              </a>
+            ))}
+          </dd>
+        </div>
+
+        <div className={s.row}>
           <dt>education</dt>
           <dd>
             <ul className={s.list}>
+              <li><b>Management, Entrepreneurship & Technology (M.E.T.) program</b> · UC Berkeley</li>
               <li><b>B.Sc. Pharmacology</b> · University of Lagos</li>
             </ul>
           </dd>
