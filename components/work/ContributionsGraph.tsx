@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { getContributions } from '@/lib/github'
 import s from './ContributionsGraph.module.css'
 
@@ -10,6 +11,7 @@ function monthOf(date: string) {
 export default async function ContributionsGraph({ login }: { login: string }) {
   const data = await getContributions(login)
   if (!data) return null
+  const today = data.weeks.at(-1)?.at(-1)?.date
 
   const monthLabels = data.weeks.map((week, i) => {
     const first = week[0]
@@ -44,8 +46,13 @@ export default async function ContributionsGraph({ login }: { login: string }) {
                   key={d.date}
                   className={s.cell}
                   data-level={d.level}
-                  title={`${d.count} contribution${d.count === 1 ? '' : 's'} on ${d.date}`}
-                  style={{ gridColumn: wi + 1, gridRow: new Date(`${d.date}T00:00:00Z`).getUTCDay() + 1 }}
+                  data-today={d.date === today}
+                  title={d.date === today ? `Today: ${d.count} contribution${d.count === 1 ? '' : 's'}` : `${d.count} contribution${d.count === 1 ? '' : 's'} on ${d.date}`}
+                  style={{
+                    gridColumn: wi + 1,
+                    gridRow: new Date(`${d.date}T00:00:00Z`).getUTCDay() + 1,
+                    ['--d' as string]: `${wi * 8}ms`,
+                  } as CSSProperties}
                 />
               )),
             )}

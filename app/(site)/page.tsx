@@ -29,9 +29,36 @@ export default function Home() {
 
       <ContributionsGraph login="Lexanda12" />
 
-      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '48px' }}>
-        <a className="pill" href={site.links.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a className="pill" href={site.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <div style={{ marginTop: '56px' }}>
+        <div style={label}>Find me on</div>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          <a className="pill" href={site.links.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a className="pill" href={site.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a className="pill" href={site.links.x} target="_blank" rel="noopener noreferrer">X ↗</a>
+          <a className="pill" href={site.links.instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+        </div>
+      </div>
+
+      <div style={{ marginTop: '40px' }}>
+        <div style={label}>Tools I use</div>
+        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+          {site.tools.map((t) => (
+            <span
+              key={t}
+              style={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: '11px',
+                color: 'var(--text-secondary)',
+                background: 'var(--bg-hover)',
+                border: '1px solid var(--border)',
+                borderRadius: '4px',
+                padding: '3px 8px',
+              }}
+            >
+              {t}
+            </span>
+          ))}
+        </div>
       </div>
     </div>
   )
