@@ -75,4 +75,21 @@ export const projects: Project[] = [
       { label: 'launch', href: 'https://youtu.be/efwtAW3Kv7U' },
     ],
   },
+  {
+    slug: 'bloom',
+    title: 'Project Bloom',
+    descriptor: 'Breast screening navigation PWA',
+    metric: 'V1 live',
+    role: 'Product design and engineering',
+    year: '2026',
+    problem:
+      'Many Nigerian women know they should get a breast screening and still don\'t go. The barrier usually isn\'t awareness. It\'s not knowing what will happen when they walk in.',
+    built:
+      'A mobile-first PWA that turns that fear into a plan: a plain-language walkthrough of what happens at a screening, a clinic finder by state, and a referral summary she can save to her phone and bring along. No sign-up, and her information stays on her phone.',
+    challenge:
+      'Designing for a 55-year-old woman in Ibadan on a budget Android and patchy data. One action per screen, large type, and a page that names her fear before asking her for anything. I ran six product-framing questions before any design work, and they set the V1 scope at three screens.',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'PWA', 'Vercel'],
+    live: 'https://projectbloom.vercel.app',
+    github: 'https://github.com/Lexanda12/project-bloom',
+  },
 ]
