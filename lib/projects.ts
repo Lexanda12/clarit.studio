@@ -56,7 +56,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'petros',
-    title: 'The Petros Project',
+    title: 'Petros',
     descriptor: 'ICU patient support platform',
     metric: 'Launched Nov 2026',
     role: 'Founder · design and engineering',
