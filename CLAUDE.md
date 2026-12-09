@@ -12,6 +12,8 @@ Goal: get hired for remote Design Engineer roles, any industry.
 - Never rewrite copy. Use text exactly as given.
 - No task.md or walkthrough.md files in the project.
 - After each step, report: files changed, errors, dev server status.
+- After each step passes npx tsc --noEmit, commit to portfolio-v2 with a
+  short message describing the step. Never push. Never commit to main.
 
 ## Stack
 Next.js 16 App Router, TypeScript strict (no `any`), Tailwind + CSS variables,
