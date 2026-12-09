@@ -137,10 +137,13 @@ export const projects: Project[] = [
     problem:
       'Children get a memory verse or a small task at Sunday school, then nothing for six days. They forget, and parents often do not know what was asked.',
     built:
-      'In progress: a mobile-first PWA where teachers set up to three weekly activities, parents get reminders on WhatsApp and web push, children tick off what they did, and teachers see progress before next Sunday. Pilot: one church in Nigeria, 2–3 classes, 8 weeks.',
+      'In progress: a mobile-first PWA where teachers set up to three weekly activities, parents get reminders on WhatsApp and web push, children tick off what they did, and teachers see progress before next Sunday. Pilot: one church in Nigeria, 2–3 classes, 8 weeks. Pitched at the Fusion Hack.',
     challenge:
       'Using AI safely around children. An assistant drafts the week\'s verse, reading and task from the lesson topic, a teacher approves every word, and AI never talks to children or sees child data.',
     stack: ['Next.js', 'TypeScript', 'Supabase', 'Claude API', 'WhatsApp Cloud API', 'PWA', 'Vercel'],
     github: 'https://github.com/Lexanda12/home-connect',
+    extraLinks: [
+      { label: 'watch the pitch', href: 'https://drive.google.com/file/d/1IbP1HDFkGoBofQhyXf4TUZKLdBCbYRBt/view' },
+    ],
   },
 ]
