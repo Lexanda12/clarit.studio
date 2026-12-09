@@ -31,6 +31,12 @@ const jobs = [
     note: '1,000+ design-quality annotations for AI training, with a 95%+ QA pass rate, and 20+ high-fidelity screens.',
   },
   {
+    role: 'AI Creative',
+    org: 'Project Dawn, Mercor · Remote',
+    dates: '2026',
+    note: 'Recorded expert UI/UX and 3D design workflows on macOS to train AI models on real creative work.',
+  },
+  {
     role: 'Senior Product Designer',
     org: 'Nbari',
     dates: '2024 — 2025',
