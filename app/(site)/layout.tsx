@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import '../globals.css'
 import ShellClient from '@/components/layout/ShellClient'
+import ThemeProvider from '@/components/layout/ThemeProvider'
 
 export const metadata: Metadata = {
   title: 'Eniola Alex — Design Engineer',
@@ -27,12 +28,14 @@ export default function SiteLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className="site-body">
-        <ShellClient />
-        <main className="site-main">
-          {children}
-        </main>
+        <ThemeProvider>
+          <ShellClient />
+          <main className="site-main">
+            {children}
+          </main>
+        </ThemeProvider>
       </body>
     </html>
   )

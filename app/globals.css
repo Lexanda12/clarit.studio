@@ -4,19 +4,32 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
+:root, [data-theme="dark"] {
   --bg-base:        #0c0c0c;
   --bg-sidebar:     #111111;
   --bg-panel:       #111111;
   --bg-hover:       #161616;
   --border:         #1e1e1e;
-  --text-primary:   #e2e2e2;
-  --text-secondary: #888888;
-  --text-muted:     #444444;
-  --sidebar-width:  160px;
-  --panel-width:    240px;
+  --text-primary:   #ededed;
+  --text-secondary: #a0a0a0;
+  --text-muted:     #7a7a7a;
+  --status:         #22c55e;
+  --sidebar-width:  200px;
+  --panel-width:    260px;
   --font-sans:      'Geist', Inter, system-ui, sans-serif;
   --font-mono:      'Geist Mono', monospace;
+}
+
+[data-theme="light"] {
+  --bg-base:        #fafaf8;
+  --bg-sidebar:     #f3f3f0;
+  --bg-panel:       #f3f3f0;
+  --bg-hover:       #ecece8;
+  --border:         #e6e6e2;
+  --text-primary:   #141414;
+  --text-secondary: #5c5c5c;
+  --text-muted:     #74746f;
+  --status:         #16a34a;
 }
 
 * {

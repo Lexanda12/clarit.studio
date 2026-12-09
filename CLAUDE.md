@@ -1,0 +1,39 @@
+# CLAUDE.md — eniolaalex.com
+
+## What this is
+Personal design engineer portfolio for Eniola Alex (Alex), Lagos.
+It replaces clarit.studio. The full design spec is DESIGN.md: follow it.
+Goal: get hired for remote Design Engineer roles, any industry.
+
+## Hard rules for the agent
+- Work ONLY on the branch portfolio-v2. Never commit or push to main.
+- Do only what the current step says. No extra files, no refactors.
+- Never delete files unless the step tells you to.
+- Never rewrite copy. Use text exactly as given.
+- No task.md or walkthrough.md files in the project.
+- After each step, report: files changed, errors, dev server status.
+
+## Stack
+Next.js 16 App Router, TypeScript strict (no `any`), Tailwind + CSS variables,
+Geist via next/font, next-themes, Sanity (projects), Vercel.
+
+## Layout
+[200px sidebar] [content, text max 640px] [260px info panel]
+Route groups: app/(site) = portfolio, app/studio = Sanity (isolated).
+Routes: /, /work/[slug], /about. Writing and Contact modal are phase 2.
+
+## Theme
+Light, dark and system. Default: system. next-themes with attribute="data-theme".
+All colours come from CSS variables in app/globals.css. Never hardcode hex in components.
+Screenshots come in light and dark pairs: public/precision/light and public/precision/dark.
+
+## Site config
+Email, availability and links live in lib/site.ts only. Components read from there.
+
+## Copy rules
+First person, direct, real numbers only.
+Banned: passionate, crafting, transformative, solutions, unlock.
+
+## Interaction
+150ms colour transitions only. No scroll animations, parallax or custom cursor.
+Respect prefers-reduced-motion. Visible focus rings.

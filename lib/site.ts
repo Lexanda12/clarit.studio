@@ -1,0 +1,12 @@
+export const site = {
+  name: 'Eniola Alex',
+  role: 'Design Engineer',
+  email: 'alex@clarit.studio',
+  available: true,
+  city: 'Lagos',
+  timeZone: 'Africa/Lagos',
+  links: {
+    github: 'https://github.com/Lexanda12',
+    linkedin: 'https://linkedin.com/in/eniolaalex',
+  },
+}
