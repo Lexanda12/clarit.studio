@@ -52,4 +52,20 @@ export const projects: Project[] = [
     live: 'https://app.tryprecisioncare.com',
     codeOnRequest: true,
   },
+  {
+    slug: 'petros',
+    title: 'The Petros Project',
+    descriptor: 'ICU patient support platform',
+    metric: 'Launched Nov 2026',
+    role: 'Founder · design and engineering',
+    year: '2026 — now',
+    problem:
+      'ICU families run out of money before patients run out of fight. One injection can cost ₦580,000, and one piece of ICU equipment up to ₦25 million. Help often arrives too late.',
+    built:
+      'The platform behind the project: the website and story, a branded support form that writes straight to Google Sheets, and a multi-brand gift page where purchases from partner brands send part of each order to urgent ICU care. Designed and built solo.',
+    challenge:
+      'Making giving specific. Instead of "support ICU care", people pick one clear way to help: donate equipment, sponsor a month of care, give, volunteer or partner. Partner links carry UTM tags, so each brand can see the orders Petros sends them. The goal: 10 partner ICUs and 5,000 patients in five years.',
+    stack: ['Next.js', 'TypeScript', 'Vercel', 'Google Sheets + Apps Script', 'Vercel Analytics', 'Figma'],
+    live: 'https://joinpetros.org',
+  },
 ]
