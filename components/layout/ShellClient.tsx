@@ -3,6 +3,7 @@
 import { site } from '@/lib/site'
 import Sidebar from './Sidebar'
 import RightPanel from './RightPanel'
+import AskMe from './AskMe'
 
 const homeRightPanel = [
   { label: 'Availability', value: site.available ? 'Open to remote roles' : 'Not available' },
@@ -18,6 +19,7 @@ export default function ShellClient() {
     <>
       <Sidebar />
       <RightPanel items={homeRightPanel} />
+      <AskMe />
     </>
   )
 }
