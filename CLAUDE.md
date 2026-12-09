@@ -20,7 +20,7 @@ Geist via next/font, next-themes, Sanity (projects), Vercel.
 ## Layout
 [200px sidebar] [content, text max 640px] [260px info panel]
 Route groups: app/(site) = portfolio, app/studio = Sanity (isolated).
-Routes: /, /work/[slug], /about. Writing and Contact modal are phase 2.
+Routes: /, /about. Projects open inline on the home page. No project detail pages.
 
 ## Theme
 Light, dark and system. Default: system. next-themes with attribute="data-theme".

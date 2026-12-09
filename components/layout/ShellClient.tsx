@@ -1,14 +1,16 @@
 'use client'
 
+import { site } from '@/lib/site'
 import Sidebar from './Sidebar'
 import RightPanel from './RightPanel'
 
 const homeRightPanel = [
-  { label: 'About', value: 'Design engineer. Lagos, Nigeria.' },
-  { label: 'Company', value: 'Clarit Studio', isLink: true, href: 'https://clarit.studio' },
-  { label: 'Services', value: ['Design', 'Engineering'] },
-  { label: 'Contact', value: 'alex@clarit.studio', isLink: true, href: 'mailto:alex@clarit.studio' },
-  { label: 'Links', value: 'LinkedIn', isLink: true, href: 'https://linkedin.com/in/eniolaalex' },
+  { label: 'Availability', value: site.available ? 'Open to remote roles' : 'Not available' },
+  { label: 'Location', value: 'Lagos, Nigeria · Remote worldwide' },
+  { label: 'Focus', value: ['Product design', 'Front-end engineering', 'Design systems'] },
+  { label: 'Contact', value: site.email, isLink: true, href: `mailto:${site.email}` },
+  { label: 'GitHub', value: 'Lexanda12', isLink: true, href: site.links.github },
+  { label: 'LinkedIn', value: 'eniolaalex', isLink: true, href: site.links.linkedin },
 ]
 
 export default function ShellClient() {

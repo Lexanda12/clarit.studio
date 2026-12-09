@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(__dirname),
   },
+  devIndicators: { position: 'bottom-right' },
   images: {
     remotePatterns: [
       {

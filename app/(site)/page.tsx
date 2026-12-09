@@ -1,58 +1,35 @@
-import { client } from '@/lib/sanity/client'
-import { projectsQuery } from '@/lib/sanity/queries'
-import { ProjectList } from '@/lib/sanity/types'
-import WorkGrid from '@/components/work/WorkGrid'
-import { urlFor } from '@/lib/sanity/image'
+import { site } from '@/lib/site'
+import { projects } from '@/lib/projects'
+import ProjectEntry from '@/components/work/ProjectEntry'
 
-export const revalidate = 60
-
-interface GridProject {
-  _id: string
-  title: string
-  category: string
-  slug: { current: string }
-  coverImage?: string
-  tall?: boolean
+const label = {
+  fontFamily: 'var(--font-mono)',
+  fontSize: '11px',
+  color: 'var(--text-muted)',
+  textTransform: 'uppercase' as const,
+  letterSpacing: '0.08em',
+  marginBottom: '12px',
 }
 
-export default async function Home() {
-  let projects: ProjectList[] = []
-
-  try {
-    projects = await client.fetch<ProjectList[]>(projectsQuery)
-  } catch {
-    projects = []
-  }
-
-  const STATIC_COVERS: Record<string, string> = {
-    precision: '/precision/Cover.png',
-  }
-
-  const gridProjects: GridProject[] = projects.map((p) => ({
-    _id: p._id,
-    title: p.title,
-    category: p.category,
-    slug: p.slug,
-    coverImage:
-      (p.coverImage && p.coverImage.asset)
-        ? urlFor(p.coverImage).width(800).url()
-        : STATIC_COVERS[p.slug.current] ?? undefined,
-  }))
-
+export default function Home() {
   return (
-    <div style={{ padding: '20px' }}>
-      <div
-        style={{
-          fontSize: '11px',
-          color: 'var(--text-muted)',
-          textTransform: 'uppercase',
-          letterSpacing: '0.08em',
-          marginBottom: '20px',
-        }}
-      >
-        Work
+    <div style={{ padding: '48px 32px', maxWidth: '640px' }}>
+      <p style={{ fontSize: '20px', lineHeight: 1.5, fontWeight: 400, color: 'var(--text-secondary)', margin: '0 0 56px' }}>
+        <span style={{ color: 'var(--text-primary)' }}>Design engineer.</span> From Figma to production.
+        Six years designing and building products in fintech, edtech, healthtech and SaaS.
+      </p>
+
+      <div style={label}>Selected work</div>
+      <div style={{ borderTop: '1px solid var(--border)' }}>
+        {projects.map((p, i) => (
+          <ProjectEntry key={p.slug} project={p} index={i + 1} />
+        ))}
       </div>
-      <WorkGrid projects={gridProjects} />
+
+      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '48px' }}>
+        <a className="pill" href={site.links.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a className="pill" href={site.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
     </div>
   )
 }
