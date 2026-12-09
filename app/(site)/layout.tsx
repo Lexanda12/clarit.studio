@@ -5,20 +5,20 @@ import ThemeProvider from '@/components/layout/ThemeProvider'
 
 export const metadata: Metadata = {
   title: 'Eniola Alex — Design Engineer',
-  description: 'Design engineer. I build products that look considered and ship complete.',
-  metadataBase: new URL('https://clarit.studio'),
+  description: 'Design engineer in Lagos. From Figma to production. Six years designing and building products in fintech, edtech, healthtech and SaaS.',
+  metadataBase: new URL('https://eniolaalex.vercel.app'),
   openGraph: {
     title: 'Eniola Alex — Design Engineer',
-    description: 'Design engineer. I build products that look considered and ship complete.',
-    url: 'https://clarit.studio',
-    siteName: 'Clarit Studio',
+    description: 'Design engineer in Lagos. From Figma to production.',
+    url: 'https://eniolaalex.vercel.app',
+    siteName: 'Eniola Alex',
     locale: 'en_US',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Eniola Alex — Design Engineer',
-    description: 'Design engineer. I build products that look considered and ship complete.',
+    description: 'Design engineer in Lagos. From Figma to production.',
   },
 }
 
