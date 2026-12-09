@@ -19,6 +19,7 @@ export interface Project {
   live?: string
   github?: string
   codeOnRequest?: boolean
+  extraLinks?: { label: string; href: string }[]
 }
 
 export const projects: Project[] = [
@@ -50,6 +51,7 @@ export const projects: Project[] = [
     ],
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Neon', 'Claude + Gemini vision', 'Paystack', 'IndexedDB', 'Inngest', 'Termii', 'Resend', 'Vercel'],
     live: 'https://app.tryprecisioncare.com',
+    github: 'https://github.com/Lexanda12/Precision-PWA',
     codeOnRequest: true,
   },
   {
@@ -67,5 +69,10 @@ export const projects: Project[] = [
       'Making giving specific. Instead of "support ICU care", people pick one clear way to help: donate equipment, sponsor a month of care, give, volunteer or partner. Partner links carry UTM tags, so each brand can see the orders Petros sends them. The goal: 10 partner ICUs and 5,000 patients in five years.',
     stack: ['Next.js', 'TypeScript', 'Vercel', 'Google Sheets + Apps Script', 'Vercel Analytics', 'Figma'],
     live: 'https://joinpetros.org',
+    github: 'https://github.com/Lexanda12/therockicu.org',
+    extraLinks: [
+      { label: 'film', href: 'https://youtu.be/5ayJZN_pP0M' },
+      { label: 'launch', href: 'https://youtu.be/efwtAW3Kv7U' },
+    ],
   },
 ]

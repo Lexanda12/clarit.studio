@@ -114,6 +114,11 @@ export default function ProjectEntry({ project: p, index }: { project: Project; 
                         code on request ↗
                       </a>
                     )}
+                    {p.extraLinks?.map((l) => (
+                      <a key={l.href} className="pill" href={l.href} target="_blank" rel="noopener noreferrer">
+                        {l.label} ↗
+                      </a>
+                    ))}
                   </div>
                 </dd>
               </div>
