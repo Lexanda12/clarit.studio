@@ -18,7 +18,8 @@ Next.js 16 App Router, TypeScript strict (no `any`), Tailwind + CSS variables,
 Geist via next/font, next-themes, Sanity (projects), Vercel.
 
 ## Layout
-[200px sidebar] [content, text max 640px] [260px info panel]
+[200px sidebar] [content, text max 720px, centred] [260px info panel]
+Under 1100px the right panel hides. Under 768px the sidebar becomes a sticky top bar.
 Route groups: app/(site) = portfolio, app/studio = Sanity (isolated).
 Routes: /, /about. Projects open inline on the home page. No project detail pages.
 
@@ -35,5 +36,8 @@ First person, direct, real numbers only.
 Banned: passionate, crafting, transformative, solutions, unlock.
 
 ## Interaction
-150ms colour transitions only. No scroll animations, parallax or custom cursor.
-Respect prefers-reduced-motion. Visible focus rings.
+Motion is subtle and functional only: 150ms colour transitions, accordion
+height up to 350ms, icon rotation and a short staggered reveal inside an
+opened panel. All motion turns off under prefers-reduced-motion.
+No scroll reveals, parallax, custom cursor or entrance animations.
+Visible focus rings.

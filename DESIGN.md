@@ -13,7 +13,7 @@ Text-first. Links to live products and GitHub do the showing.
 4. Person-first: this site is Alex, not a studio.
 
 ## Layout
-[200px fixed sidebar] [flex-1 content, text max 640px] [260px fixed info panel]
+[200px fixed sidebar] [flex-1 content, text max 720px, centred] [260px fixed info panel]
 - Under 768px: sidebar becomes a top bar, info panel moves inline below the content.
 - Only the content column scrolls.
 - Routes: / (intro + selected work), /work/[slug], /about. Contact is Copy email, no form.
@@ -73,7 +73,7 @@ Variable names match the existing components, so both themes work everywhere.
 - InfoPanel: label/value pairs, page-aware.
   Home: Availability, Location, Focus, Contact, Links.
   Project: Year, Role, Stack, Live ↗, GitHub ↗.
-- CaseBlock: mono label + prose, 640px max.
+- ProjectEntry: inline accordion with mono labels, 720px max.
 - ProofFrame: single screenshot, 1px border, 4px radius, no shadow, theme-swapped.
 - MetricStat: number + label, only with real figures.
 
@@ -87,7 +87,9 @@ Facts (info panel) → Problem → What I did → Decisions → Outcome (real nu
 ProofFrame → Live and GitHub links. Text-first, under two minutes to read.
 
 ## Interaction
-- Hover: text shifts --text-secondary to --text-primary, 150ms. No scale, no parallax, no scroll reveals.
+- Motion is subtle and functional: colour 150ms, accordion height up to 350ms,
+  icon rotation, short staggered reveal in opened panels. No scale, no parallax,
+  no scroll reveals. Off under prefers-reduced-motion.
 - External links ↗, underline on hover.
 - Respect prefers-reduced-motion. Visible focus ring on all interactive elements.
 

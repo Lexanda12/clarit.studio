@@ -7,6 +7,7 @@ import StatusBadge from './StatusBadge'
 import LocalTime from './LocalTime'
 import CopyEmail from './CopyEmail'
 import ThemeToggle from './ThemeToggle'
+import s from './Sidebar.module.css'
 
 const nav = [
   { href: '/', label: 'Index' },
@@ -17,36 +18,22 @@ export default function Sidebar() {
   const pathname = usePathname()
 
   return (
-    <aside
-      style={{
-        width: 'var(--sidebar-width)',
-        height: '100vh',
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        backgroundColor: 'var(--bg-sidebar)',
-        borderRight: '1px solid var(--border)',
-        display: 'flex',
-        flexDirection: 'column',
-        padding: '24px 0',
-        zIndex: 50,
-      }}
-    >
-      <div style={{ padding: '0 20px 16px' }}>
-        <Link href="/" className="plain-link" style={{ fontSize: '15px', fontWeight: 600, color: 'var(--text-primary)' }}>
+    <aside className={s.sidebar}>
+      <div className={s.identity}>
+        <Link href="/" className={`plain-link ${s.name}`}>
           {site.name}
         </Link>
-        <div style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: '2px' }}>
+        <div className={s.role}>
           {site.role}
         </div>
       </div>
 
-      <div style={{ padding: '0 20px 20px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+      <div className={s.status}>
         <StatusBadge />
         <LocalTime />
       </div>
 
-      <nav style={{ padding: '12px 0', borderTop: '1px solid var(--border)', flex: 1 }}>
+      <nav className={s.nav} aria-label="Main">
         {nav.map((item) => {
           const active = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)
           return (
@@ -57,9 +44,9 @@ export default function Sidebar() {
         })}
       </nav>
 
-      <div style={{ padding: '16px 20px 0', borderTop: '1px solid var(--border)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-        <CopyEmail />
-        <ThemeToggle />
+      <div className={s.footer}>
+        <div className={s.copy}><CopyEmail /></div>
+        <div className={s.toggle}><ThemeToggle /></div>
       </div>
     </aside>
   )

@@ -14,7 +14,6 @@ export async function POST(req: Request) {
 
     revalidatePath('/')
     revalidatePath('/writing')
-    revalidatePath('/work/precision')
 
     return NextResponse.json({ revalidated: true, timestamp: Date.now() })
   } catch (error) {

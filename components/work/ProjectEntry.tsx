@@ -1,48 +1,126 @@
+'use client'
+
+import { useId, useState, type CSSProperties } from 'react'
 import type { Project } from '@/lib/projects'
+import { site } from '@/lib/site'
+import s from './ProjectEntry.module.css'
 
 export default function ProjectEntry({ project: p, index }: { project: Project; index: number }) {
-  const rows: Array<[string, string]> = [
-    ['role', p.role],
-    ['year', p.year],
+  const [open, setOpen] = useState(false)
+  const panelId = useId()
+
+  let step = 0
+  const delay = (): CSSProperties => ({ ['--i' as string]: step++ })
+
+  const textRows: Array<[string, string]> = [
     ['problem', p.problem],
     ['built', p.built],
     ['challenge', p.challenge],
   ]
-  if (p.traction) rows.push(['traction', p.traction.join(' · ')])
-  rows.push(['stack', p.stack.join(' · ')])
 
   return (
-    <details className="entry" open={index === 1}>
-      <summary className="entry-summary">
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-muted)' }}>
-          {String(index).padStart(2, '0')}
+    <div className={s.entry} data-open={open}>
+      <button
+        type="button"
+        className={s.summary}
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen((o) => !o)}
+      >
+        <span className={s.index}>{String(index).padStart(2, '0')}</span>
+        <span className={s.titleWrap}>
+          <span className={s.title}>{p.title}</span>
+          <span className={s.descriptor}>{p.descriptor}</span>
         </span>
-        <span style={{ display: 'flex', gap: '12px', alignItems: 'baseline', minWidth: 0 }}>
-          <span style={{ fontSize: '14px', color: 'var(--text-primary)' }}>{p.title}</span>
-          <span style={{ fontSize: '13px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{p.descriptor}</span>
+        <span className={s.metric}>{p.metric ?? ''}</span>
+        <span className={s.icon} aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+            <path d="M6 1v10M1 6h10" />
+          </svg>
         </span>
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-muted)' }}>{p.metric ?? ''}</span>
-        <span className="entry-toggle" aria-hidden="true">+</span>
-      </summary>
+      </button>
 
-      <div className="entry-body">
-        <dl className="kv">
-          {rows.map(([k, v]) => (
-            <div key={k} className="kv-row">
-              <dt>{k}</dt>
-              <dd>{v}</dd>
+      <div id={panelId} className={s.panel} role="region" aria-label={`${p.title} details`} inert={!open}>
+        <div className={s.panelInner}>
+          <div className={s.content}>
+            <div className={`${s.meta} ${s.reveal}`} style={delay()}>
+              <span>role<b>{p.role}</b></span>
+              <span>year<b>{p.year}</b></span>
             </div>
-          ))}
-        </dl>
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-          {p.live && (
-            <a className="pill" href={p.live} target="_blank" rel="noopener noreferrer">live ↗</a>
-          )}
-          {p.github && (
-            <a className="pill" href={p.github} target="_blank" rel="noopener noreferrer">github ↗</a>
-          )}
+
+            <dl className={s.kv}>
+              {textRows.map(([k, v]) => (
+                <div key={k} className={`${s.row} ${s.reveal}`} style={delay()}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+
+              {p.traction && (
+                <div className={`${s.row} ${s.reveal}`} style={delay()}>
+                  <dt>traction</dt>
+                  <dd>
+                    <div className={s.stats}>
+                      {p.traction.map((t) => (
+                        <div key={t.label} className={s.stat}>
+                          <div className={s.statValue}>{t.value}</div>
+                          <div className={s.statLabel}>{t.label}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </dd>
+                </div>
+              )}
+
+              {p.recognition && (
+                <div className={`${s.row} ${s.reveal}`} style={delay()}>
+                  <dt>recognition</dt>
+                  <dd>
+                    <ul className={s.list}>
+                      {p.recognition.map((r) => (
+                        <li key={r}>{r}</li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              )}
+
+              <div className={`${s.row} ${s.reveal}`} style={delay()}>
+                <dt>stack</dt>
+                <dd>
+                  <div className={s.chips}>
+                    {p.stack.map((t) => (
+                      <span key={t} className={s.chip}>{t}</span>
+                    ))}
+                  </div>
+                </dd>
+              </div>
+
+              <div className={`${s.row} ${s.reveal}`} style={delay()}>
+                <dt>links</dt>
+                <dd>
+                  <div className={s.links}>
+                    {p.live && (
+                      <a className="pill" href={p.live} target="_blank" rel="noopener noreferrer">live ↗</a>
+                    )}
+                    {p.github && (
+                      <a className="pill" href={p.github} target="_blank" rel="noopener noreferrer">github ↗</a>
+                    )}
+                    {p.codeOnRequest && !p.github && (
+                      <a
+                        className="pill"
+                        href={`mailto:${site.email}?subject=${encodeURIComponent(`Code access: ${p.title}`)}`}
+                      >
+                        code on request ↗
+                      </a>
+                    )}
+                  </div>
+                </dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </div>
-    </details>
+    </div>
   )
 }

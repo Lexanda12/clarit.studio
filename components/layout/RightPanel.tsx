@@ -12,6 +12,7 @@ interface RightPanelProps {
 export default function RightPanel({ items }: RightPanelProps) {
   return (
     <aside
+      className="right-panel"
       style={{
         width: 'var(--panel-width)',
         minWidth: 'var(--panel-width)',

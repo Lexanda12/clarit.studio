@@ -13,7 +13,7 @@ const label = {
 
 export default function Home() {
   return (
-    <div style={{ padding: '48px 32px', maxWidth: '640px' }}>
+    <div style={{ padding: '48px 32px', maxWidth: '720px' }}>
       <p style={{ fontSize: '20px', lineHeight: 1.5, fontWeight: 400, color: 'var(--text-secondary)', margin: '0 0 56px' }}>
         <span style={{ color: 'var(--text-primary)' }}>Design engineer.</span> From Figma to production.
         Six years designing and building products in fintech, edtech, healthtech and SaaS.
