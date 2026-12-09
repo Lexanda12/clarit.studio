@@ -32,7 +32,10 @@ export default function ProjectEntry({ project: p, index }: { project: Project; 
           <span className={s.title}>{p.title}</span>
           <span className={s.descriptor}>{p.descriptor}</span>
         </span>
-        <span className={s.metric}>{p.metric ?? ''}</span>
+        <span className={p.live_now ? `${s.metric} ${s.metricLive}` : s.metric}>
+          {p.live_now && <span className={s.liveDot} aria-hidden="true" />}
+          {p.metric ?? ''}
+        </span>
         <span className={s.icon} aria-hidden="true">
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
             <path d="M6 1v10M1 6h10" />

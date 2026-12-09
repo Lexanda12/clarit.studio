@@ -75,6 +75,14 @@
 .list li { position: relative; padding-left: 18px; }
 .list li::before { content: '→'; position: absolute; left: 0; font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
 
+.metricLive { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); }
+.liveDot { width: 6px; height: 6px; border-radius: 50%; background: var(--status); animation: livePulse 2.4s ease-in-out infinite; }
+@keyframes livePulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--status) 55%, transparent); }
+  50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--status) 0%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) { .liveDot { animation: none; } }
+
 @media (max-width: 640px) {
   .content { padding-left: 0; }
   .row { grid-template-columns: 1fr; gap: 6px; }

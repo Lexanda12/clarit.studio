@@ -8,6 +8,7 @@ export interface Project {
   title: string
   descriptor: string
   metric?: string
+  live_now?: boolean
   role: string
   year: string
   problem: string
@@ -107,5 +108,39 @@ export const projects: Project[] = [
       'Making the proof hold up. Every upload runs through a queue of background jobs: hash, timestamp, ISRC, certificate, then ACRCloud audio fingerprinting, so the same track can\'t be registered twice and reused copies can be flagged.',
     stack: ['TypeScript', 'React + Vite', 'Node.js + Express', 'PostgreSQL + Prisma', 'Redis + BullMQ', 'AWS S3', 'ACRCloud', 'Flutterwave', 'Smile Identity', 'Railway', 'Vercel'],
     github: 'https://github.com/Lexanda12/hdverse',
+  },
+  {
+    slug: 'amc',
+    title: 'AMC',
+    descriptor: 'Website for an aesthetic medicine clinic',
+    metric: 'Client work',
+    role: 'Design and front-end build',
+    year: '2026',
+    problem:
+      'The Aesthetic Medicine Central, a doctor-led skin clinic in Lagos, needed a site that feels as considered as the care: clear services, an easy way to book, and room for products and education.',
+    built:
+      'A fast, hand-coded clinic site: services, a product catalogue, an about page, a blog and an appointment request flow, with a mobile nav and scroll reveals that switch off for reduced-motion users.',
+    challenge:
+      'Trust before booking. The page walks patients through what happens, from request to consultation, plan and follow-up, so the first visit feels known before they ask for it.',
+    stack: ['HTML', 'CSS', 'JavaScript', 'Vercel'],
+    live: 'https://amc-clinic.vercel.app',
+    github: 'https://github.com/Lexanda12/AMC-',
+  },
+  {
+    slug: 'home-connect',
+    title: 'Home Connect',
+    descriptor: 'Sunday school, carried into the week',
+    metric: 'Now building',
+    live_now: true,
+    role: 'Product design and engineering',
+    year: '2026 — now',
+    problem:
+      'Children get a memory verse or a small task at Sunday school, then nothing for six days. They forget, and parents often do not know what was asked.',
+    built:
+      'In progress: a mobile-first PWA where teachers set up to three weekly activities, parents get reminders on WhatsApp and web push, children tick off what they did, and teachers see progress before next Sunday. Pilot: one church in Nigeria, 2–3 classes, 8 weeks.',
+    challenge:
+      'Using AI safely around children. An assistant drafts the week\'s verse, reading and task from the lesson topic, a teacher approves every word, and AI never talks to children or sees child data.',
+    stack: ['Next.js', 'TypeScript', 'Supabase', 'Claude API', 'WhatsApp Cloud API', 'PWA', 'Vercel'],
+    github: 'https://github.com/Lexanda12/home-connect',
   },
 ]
