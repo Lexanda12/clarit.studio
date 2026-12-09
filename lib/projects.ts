@@ -92,4 +92,20 @@ export const projects: Project[] = [
     live: 'https://projectbloom.vercel.app',
     github: 'https://github.com/Lexanda12/project-bloom',
   },
+  {
+    slug: 'hdverse',
+    title: 'HD Verse',
+    descriptor: 'Creative IP platform for African music',
+    metric: 'Part-time CTO',
+    role: 'Part-time CTO · architecture and build',
+    year: '2025 — 2026',
+    problem:
+      'Nigerian producers send beats over WhatsApp and get them stolen, with no fast way to prove they made them. Copyright registration is slow and manual, and AI training on scraped music makes it worse.',
+    built:
+      'A platform where a creator uploads a track and gets a timestamped ownership certificate in minutes: a SHA-256 hash, a trusted RFC 3161 timestamp, an ISRC code and a shareable PDF with a public verification page. Around it: identity checks, payments, split sheets for collaborators and distribution to streaming platforms.',
+    challenge:
+      'Making the proof hold up. Every upload runs through a queue of background jobs: hash, timestamp, ISRC, certificate, then ACRCloud audio fingerprinting, so the same track can\'t be registered twice and reused copies can be flagged.',
+    stack: ['TypeScript', 'React + Vite', 'Node.js + Express', 'PostgreSQL + Prisma', 'Redis + BullMQ', 'AWS S3', 'ACRCloud', 'Flutterwave', 'Smile Identity', 'Railway', 'Vercel'],
+    github: 'https://github.com/Lexanda12/hdverse',
+  },
 ]
