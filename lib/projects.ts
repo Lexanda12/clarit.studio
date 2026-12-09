@@ -44,10 +44,10 @@ export const projects: Project[] = [
     ],
     recognition: [
       '$3,000+ equity-free funding from Meta, Nithub, TechCabal Moonshot, Brave and OFO',
+      'Top 20, TechCabal Battlefield at Moonshot 2025',
       'First Runner-Up, Nithub Innovation Fair 2026',
-      'One of three winning teams, Hack4Health by Meta and Nithub (2025)',
+      '2nd Runner-Up of 10 teams, Nithub × Meta Hack for Health 2025',
       'Paystack SMB Launchpad, Cohort 1',
-      'Nithub Accelerator 2026 · Brave Fellowship 2025 · TechCabal Moonshot · OFO Founder Fellowship',
     ],
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Neon', 'Claude + Gemini vision', 'Paystack', 'IndexedDB', 'Inngest', 'Termii', 'Resend', 'Vercel'],
     live: 'https://app.tryprecisioncare.com',
