@@ -1,133 +1,122 @@
+import { site } from '@/lib/site'
+import s from './about.module.css'
+
 export const metadata = {
   title: 'About — Eniola Alex',
 }
 
+const jobs = [
+  {
+    role: 'Founder & Design Engineer',
+    org: 'Precision Health',
+    dates: '2024 — now',
+    note: 'Designed and built the platform end to end: patient portal, clinic dashboard, Paystack payments and an AI skin scan with Gemini and Claude vision models. 500+ users, 15+ partner dermatologists and clinics across 9 cities.',
+  },
+  {
+    role: 'Founder & Design Engineer',
+    org: 'Clarit Studio',
+    dates: '',
+    note: 'Brand and product design and builds for founders, including Spiralync and The Partnership Lab.',
+  },
+  {
+    role: 'Part-time CTO',
+    org: 'HD Verse',
+    dates: '2025 — 2026',
+    note: 'Built an audio-fingerprinting certificate pipeline that catches duplicate uploads on a music-rights platform.',
+  },
+  {
+    role: 'AI Design Consultant',
+    org: 'Taste Lab · Remote',
+    dates: '2026',
+    note: '1,000+ design-quality annotations for AI training, with a 95%+ QA pass rate, and 20+ high-fidelity screens.',
+  },
+  {
+    role: 'Senior Product Designer',
+    org: 'Nbari',
+    dates: '2024 — 2025',
+    note: 'Brand and UI/UX for Afri-Kan. Designed Moonlight by Nbari, a creative education platform partnered with OAU, LAUTECH and 20+ industry leaders.',
+  },
+  {
+    role: 'Product Designer',
+    org: 'The Temple Company',
+    dates: '2022 — 2024',
+    note: 'Redesigned Amaze Africa: 40% better retention and 1,000+ signups in its first year.',
+  },
+]
+
+const recognition = [
+  'First Runner-Up, Nithub Innovation Fair 2026',
+  'One of three winning teams, Hack4Health by Meta and Nithub (2025)',
+  'Paystack SMB Launchpad, Cohort 1',
+]
+
 export default function AboutPage() {
   return (
-    <div style={{ padding: '40px 32px', maxWidth: '560px' }}>
-
-      <p
-        style={{
-          fontSize: '14px',
-          color: 'var(--text-secondary)',
-          lineHeight: '1.75',
-          marginBottom: '24px',
-        }}
-      >
-        Design engineer based in Lagos, Nigeria.
-      </p>
-
-      <p
-        style={{
-          fontSize: '14px',
-          color: 'var(--text-secondary)',
-          lineHeight: '1.75',
-          marginBottom: '24px',
-        }}
-      >
-        I built Precision — a dermatology startup — from zero with no
-        playbook and limited resources. I learned quickly that having the
-        idea isn&apos;t enough. What actually moves the needle is making the
-        product look and work so well that it attracts the right people:
-        dermatologists, accelerators, investors.
-      </p>
-
-      <p
-        style={{
-          fontSize: '14px',
-          color: 'var(--text-secondary)',
-          lineHeight: '1.75',
-          marginBottom: '24px',
-        }}
-      >
-        Clarity of vision and quality of execution are compounding assets.
-        A product that looks considered signals seriousness. It opens doors
-        that a deck alone won&apos;t.
-      </p>
-
-      <p
-        style={{
-          fontSize: '14px',
-          color: 'var(--text-secondary)',
-          lineHeight: '1.75',
-          marginBottom: '48px',
-        }}
-      >
-        Most founders I work with have everything — the idea, the name, the
-        market, the vision. What&apos;s missing is someone who can make it look
-        and work like the thing they see in their head. That&apos;s the gap I close.
-      </p>
-
-      <p
-        style={{
-          fontSize: '14px',
-          color: 'var(--text-secondary)',
-          lineHeight: '1.75',
-          marginBottom: '48px',
-        }}
-      >
-        This is what I&apos;ve built Clarit Studio around.
-      </p>
-
-      <div style={{ marginBottom: '48px' }}>
-        <div
-          style={{
-            fontSize: '11px',
-            color: 'var(--text-muted)',
-            textTransform: 'uppercase',
-            letterSpacing: '0.08em',
-            marginBottom: '12px',
-          }}
-        >
-          Recognition
-        </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-          {[
-            'Moonshot by Techcabal',
-            'Brave Fellowship',
-            'OFO Founder Fellowship',
-            'Nithub Accelerator',
-          ].map((org) => (
-            <div
-              key={org}
-              style={{ fontSize: '13px', color: 'var(--text-secondary)' }}
-            >
-              {org}
-            </div>
-          ))}
-        </div>
+    <div className={s.page}>
+      <div className={s.intro}>
+        <p>
+          I&apos;m a design engineer in Lagos. I design products in Figma and build them
+          in code, so what ships is what was designed.
+        </p>
+        <p>
+          Six years across fintech, edtech, healthtech and SaaS. I&apos;ve designed
+          products at The Temple Company and Nbari, led engineering as part-time CTO at
+          HD Verse, and now design and build Precision, a dermatology platform with
+          500+ users.
+        </p>
+        <p>
+          I care about clear flows, honest copy, and interfaces that hold up on a cheap
+          phone and a bad connection.
+        </p>
       </div>
 
-      <div>
-        <div
-          style={{
-            fontSize: '11px',
-            color: 'var(--text-muted)',
-            textTransform: 'uppercase',
-            letterSpacing: '0.08em',
-            marginBottom: '12px',
-          }}
-        >
-          Contact
+      <dl className={s.kv}>
+        <div className={s.row}>
+          <dt>experience</dt>
+          <dd>
+            <ul className={s.jobs}>
+              {jobs.map((j) => (
+                <li key={j.org}>
+                  <div className={s.jobHead}>
+                    <span className={s.jobRole}>
+                      {j.role} <span className={s.jobOrg}>· {j.org}</span>
+                    </span>
+                    {j.dates && <span className={s.dates}>{j.dates}</span>}
+                  </div>
+                  <p className={s.note}>{j.note}</p>
+                </li>
+              ))}
+            </ul>
+          </dd>
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-          <a
-            href="mailto:alex@clarit.studio"
-            style={{ fontSize: '13px', color: 'var(--text-secondary)' }}
-          >
-            alex@clarit.studio
-          </a>
-          <a
-            href="https://linkedin.com/in/eniolaalex"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ fontSize: '13px', color: 'var(--text-secondary)' }}
-          >
-            LinkedIn ↗
-          </a>
-        </div>
-      </div>
 
+        <div className={s.row}>
+          <dt>recognition</dt>
+          <dd>
+            <ul className={s.list}>
+              {recognition.map((r) => <li key={r}>{r}</li>)}
+            </ul>
+          </dd>
+        </div>
+
+        <div className={s.row}>
+          <dt>education</dt>
+          <dd>
+            <ul className={s.list}>
+              <li><b>B.Sc. Pharmacology</b> · University of Lagos</li>
+            </ul>
+          </dd>
+        </div>
+
+        <div className={s.row}>
+          <dt>contact</dt>
+          <dd className={s.links}>
+            <a className="pill" href={`mailto:${site.email}`}>email ↗</a>
+            <a className="pill" href={site.links.github} target="_blank" rel="noopener noreferrer">github ↗</a>
+            <a className="pill" href={site.links.linkedin} target="_blank" rel="noopener noreferrer">linkedin ↗</a>
+          </dd>
+        </div>
+      </dl>
     </div>
   )
 }
