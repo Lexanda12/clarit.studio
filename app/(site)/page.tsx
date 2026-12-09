@@ -1,6 +1,7 @@
 import { site } from '@/lib/site'
 import { projects } from '@/lib/projects'
 import ProjectEntry from '@/components/work/ProjectEntry'
+import ContributionsGraph from '@/components/work/ContributionsGraph'
 
 const label = {
   fontFamily: 'var(--font-mono)',
@@ -25,6 +26,8 @@ export default function Home() {
           <ProjectEntry key={p.slug} project={p} index={i + 1} />
         ))}
       </div>
+
+      <ContributionsGraph login="Lexanda12" />
 
       <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '48px' }}>
         <a className="pill" href={site.links.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>

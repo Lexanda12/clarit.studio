@@ -33,6 +33,9 @@ Screenshots come in light and dark pairs: public/precision/light and public/prec
 ## Site config
 Email, availability and links live in lib/site.ts only. Components read from there.
 
+## Env
+GITHUB_TOKEN=
+
 ## Copy rules
 First person, direct, real numbers only.
 Banned: passionate, crafting, transformative, solutions, unlock.
