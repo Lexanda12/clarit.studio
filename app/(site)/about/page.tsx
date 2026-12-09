@@ -51,9 +51,11 @@ const jobs = [
 ]
 
 const recognition = [
+  '$3,000+ raised in equity-free funding for Precision, from Meta, Nithub, TechCabal Moonshot, Brave and OFO',
+  'Featured in TechCabal and Zikoko, and by Meta',
+  'Winner, Hack4Health by Meta and Nithub (2025)',
   'First Runner-Up, Nithub Innovation Fair 2026',
-  'One of three winning teams, Hack4Health by Meta and Nithub (2025)',
-  'Paystack SMB Launchpad, Cohort 1',
+  'Selected for Paystack SMB Launchpad (Cohort 1), Nithub Accelerator, Brave Fellowship, TechCabal Moonshot and OFO Founder Fellowship',
 ]
 
 export default function AboutPage() {
