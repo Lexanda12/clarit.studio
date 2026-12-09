@@ -88,7 +88,7 @@ export const projects: Project[] = [
       'A mobile-first PWA that turns that fear into a plan: a plain-language walkthrough of what happens at a screening, a clinic finder by state, and a referral summary she can save to her phone and bring along. No sign-up, and her information stays on her phone.',
     challenge:
       'Designing for a 55-year-old woman in Ibadan on a budget Android and patchy data. One action per screen, large type, and a page that names her fear before asking her for anything. I ran six product-framing questions before any design work, and they set the V1 scope at three screens.',
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'PWA', 'Vercel'],
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PWA', 'Vercel'],
     live: 'https://projectbloom.vercel.app',
     github: 'https://github.com/Lexanda12/project-bloom',
   },
