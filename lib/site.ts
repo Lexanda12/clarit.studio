@@ -1,7 +1,7 @@
 export const site = {
   name: 'Eniola Alex',
   role: 'Design Engineer',
-  email: 'alex@clarit.studio',
+  email: 'eniolaalex@gmail.com',
   available: true,
   city: 'Lagos',
   timeZone: 'Africa/Lagos',
