@@ -160,11 +160,12 @@ const people: Person[] = [
 ]
 
 export const research = {
-  name: 'Eniola Alex',
   label: 'Research',
   mission: 'Advancing precision medicine in Africa, starting with skin health.',
   formula: ['pharmacology', '+ genomics', '+ skin health', '+ technology', '= care that fits African biology'],
-  status: 'Notebook open · Lagos',
+  status: 'Notebook open',
+  focus: 'Skin outcomes',
+  location: 'Lagos · Africa',
   works,
   question: {
     title: 'What should progress look like?',
@@ -182,3 +183,16 @@ export const research = {
     "2016. Guillain-Barré syndrome. A coma, months in ICU, and a long recovery. I watched trial-and-error medicine fail patients around me. That's where the question started: why isn't medicine made for the person?",
   people,
 }
+
+export type CardId = 'lenses' | 'question' | 'roadmap' | 'notes' | 'data' | 'origin' | 'people'
+
+// Pile order, top first.
+export const deskCards: { id: CardId; label: string }[] = [
+  { id: 'lenses', label: 'Lenses' },
+  { id: 'question', label: 'Question' },
+  { id: 'roadmap', label: 'Roadmap' },
+  { id: 'notes', label: 'Notes' },
+  { id: 'data', label: 'Data' },
+  { id: 'origin', label: 'Origin' },
+  { id: 'people', label: 'People' },
+]

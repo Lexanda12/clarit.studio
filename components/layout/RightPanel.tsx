@@ -1,8 +1,10 @@
-interface PanelItem {
+export interface PanelItem {
   label: string
-  value: string | string[]
+  value?: string | string[]
   isLink?: boolean
   href?: string
+  highlightLast?: boolean
+  links?: { label: string; href: string }[]
 }
 
 interface RightPanelProps {
@@ -40,10 +42,30 @@ export default function RightPanel({ items }: RightPanelProps) {
           >
             {item.label}
           </div>
-          {Array.isArray(item.value) ? (
+          {item.links ? (
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '2px' }}>
+              {item.links.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ fontSize: '13px', color: 'var(--text-secondary)' }}
+                >
+                  {l.label} ↗
+                </a>
+              ))}
+            </div>
+          ) : Array.isArray(item.value) ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-              {item.value.map((v, j) => (
-                <div key={j} style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
+              {item.value.map((v, j, all) => (
+                <div
+                  key={j}
+                  style={{
+                    fontSize: '13px',
+                    color: item.highlightLast && j === all.length - 1 ? 'var(--text-primary)' : 'var(--text-secondary)',
+                  }}
+                >
                   {v}
                 </div>
               ))}

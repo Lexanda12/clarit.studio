@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import '../globals.css'
+import ShellClient from '@/components/layout/ShellClient'
 import ThemeProvider from '@/components/layout/ThemeProvider'
 
 export const metadata: Metadata = {
@@ -14,8 +15,13 @@ export default function ResearchLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
+      <body className="site-body">
+        <ThemeProvider>
+          <ShellClient world="research" />
+          <main className="site-main">
+            {children}
+          </main>
+        </ThemeProvider>
       </body>
     </html>
   )

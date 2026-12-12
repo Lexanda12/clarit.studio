@@ -1,7 +1,4 @@
-import { site } from '@/lib/site'
-
-export default function StatusBadge() {
-  if (!site.available) return null
+export default function StatusBadge({ label }: { label: string }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: 'var(--text-secondary)' }}>
       <span
@@ -14,7 +11,7 @@ export default function StatusBadge() {
           boxShadow: '0 0 0 3px color-mix(in srgb, var(--status) 20%, transparent)',
         }}
       />
-      Available for work
+      {label}
     </div>
   )
 }

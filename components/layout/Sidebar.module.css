@@ -10,12 +10,20 @@
   flex-direction: column;
   padding: 24px 0;
   z-index: 50;
+  overflow-y: auto;
 }
+.sidebar > * { flex-shrink: 0; }
 .identity { padding: 0 20px 16px; }
 .name { display: inline-block; font-size: 15px; font-weight: 600; color: var(--text-primary); }
 .role { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
 .status { padding: 0 20px 20px; display: flex; flex-direction: column; gap: 6px; }
-.nav { padding: 12px 0; border-top: 1px solid var(--border); flex: 1; }
+.worlds { padding: 12px 20px; border-top: 1px solid var(--border); display: flex; flex-direction: column; align-items: flex-start; }
+.label { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); padding: 4px 0; }
+.world { font-family: var(--font-mono); font-size: 12px; line-height: 18px; padding: 4px 0; color: var(--text-secondary); white-space: nowrap; transition: color 150ms ease; }
+a.world:hover, .world[aria-current] { color: var(--text-primary); }
+.world small { font-size: 11px; color: var(--text-muted); margin-left: 6px; }
+.nav { padding: 12px 0; border-top: 1px solid var(--border); flex: 1 0 auto; }
+.nav .label { padding: 4px 20px; }
 .footer { padding: 16px 20px 0; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; }
 
 @media (max-width: 768px) {
@@ -25,19 +33,26 @@
     height: auto;
     border-right: none;
     border-bottom: 1px solid var(--border);
-    padding: 14px 20px;
+    padding: 11px 20px;
+    overflow: visible;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
       "identity toggle"
       "status status"
+      "worlds worlds"
       "nav copy";
     align-items: center;
-    gap: 10px 12px;
+    gap: 6px 12px;
   }
-  .identity { grid-area: identity; padding: 0; }
+  .identity { grid-area: identity; padding: 0; display: flex; align-items: baseline; gap: 10px; }
+  .role { margin-top: 0; }
   .status { grid-area: status; padding: 0; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
-  .nav { grid-area: nav; padding: 0; border-top: none; display: flex; gap: 20px; }
+  .worlds { grid-area: worlds; padding: 0; border-top: none; flex-direction: row; justify-content: space-between; gap: 8px; }
+  .world { padding: 0; }
+  .world small { margin-left: 0; }
+  .label { display: none; }
+  .nav { grid-area: nav; padding: 0; border-top: none; display: flex; gap: 20px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
   .nav :global(.side-link) { padding: 6px 0; }
   .footer { display: contents; }
   .copy { grid-area: copy; justify-self: end; }
