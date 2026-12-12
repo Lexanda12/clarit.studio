@@ -30,7 +30,7 @@ Variable names match the existing components, so both themes work everywhere.
   --border:         #1e1e1e;
   --text-primary:   #ededed;
   --text-secondary: #a0a0a0;
-  --text-muted:     #7a7a7a;
+  --text-muted:     #7c7c7c;
   --status:         #22c55e;
   --sidebar-width:  200px;
   --panel-width:    260px;
@@ -43,7 +43,7 @@ Variable names match the existing components, so both themes work everywhere.
   --border:         #e6e6e2;
   --text-primary:   #141414;
   --text-secondary: #5c5c5c;
-  --text-muted:     #74746f;
+  --text-muted:     #6f6f6a;
   --status:         #16a34a;
 }
 ```

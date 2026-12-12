@@ -7,13 +7,13 @@ import s from './home.module.css'
 // Degrees, top door first.
 const TILTS = [-1, 1, -0.8]
 
-function DoorContent({ door, path, open }: { door: Door; path: string; open: boolean }) {
+function DoorContent({ door, path }: { door: Door; path: string }) {
   return (
     <>
       <div className={s.bar}>
         <span className={s.dots} aria-hidden="true"><i /><i /></span>
         <h2>{path}</h2>
-        {open ? <span className={s.arrow} aria-hidden="true">→</span> : <span className={s.soon}>soon</span>}
+        <span className={s.arrow} aria-hidden="true">→</span>
       </div>
       <div className={s.body}>
         <p className={s.line}>{door.line}</p>
@@ -49,17 +49,13 @@ export default function HomePage() {
       <div className={s.doors}>
         {doors.map((door, i) => {
           const world = site.worlds.find((w) => w.key === door.world)
-          if (!world) return null
+          if (!world?.href) return null
           const style = { '--tilt': `${TILTS[i] ?? 0}deg` } as CSSProperties
           // Each world has its own root layout, so doors are full page loads.
-          return world.href && !world.soon ? (
+          return (
             <a key={door.world} href={world.href} className={`plain-link ${s.door}`} style={style}>
-              <DoorContent door={door} path={world.label} open />
+              <DoorContent door={door} path={world.label} />
             </a>
-          ) : (
-            <div key={door.world} className={s.door} data-soon="true" style={style}>
-              <DoorContent door={door} path={world.label} open={false} />
-            </div>
           )
         })}
       </div>

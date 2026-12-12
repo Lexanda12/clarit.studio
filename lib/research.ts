@@ -52,8 +52,9 @@ const works: Work[] = [
   },
   {
     title: 'CoGSAYR Africa',
-    meta: 'Design Manager · spotlight talk, CoGSAYR Africa Summit',
+    meta: 'Design Manager, LOC · spotlight talk, CoGSAYR Africa Summit 2026',
     lenses: ['genomics'],
+    link: 'https://bioinformaticsinstitute.africa/2026/01/31/strengthening-africas-genomics-ecosystem-abi-at-the-cogsayr-africa-summit-2026/',
   },
   {
     title: "Africa's first precision dermatology lab",

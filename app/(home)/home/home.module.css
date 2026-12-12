@@ -17,17 +17,14 @@
   transition: transform 200ms ease;
 }
 .door:nth-child(even) { margin-left: 18px; }
-.door[data-soon='true'] { opacity: 0.85; }
-a.door:hover { transform: translateY(-3px) rotate(0deg); }
+.door:hover { transform: translateY(-3px) rotate(0deg); }
 
 .bar { display: flex; align-items: center; gap: 12px; height: 33px; padding: 0 16px; border-bottom: 1px solid var(--border); font-size: 12px; }
 .bar h2 { font-size: 12px; font-weight: 400; color: var(--text-primary); }
 .dots { display: flex; gap: 6px; }
 .dots i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--text-muted); }
-.arrow, .soon { margin-left: auto; }
-.arrow { color: var(--text-primary); transition: transform 200ms ease; }
-a.door:hover .arrow { transform: translateX(2px); }
-.soon { color: var(--text-muted); }
+.arrow { margin-left: auto; color: var(--text-primary); transition: transform 200ms ease; }
+.door:hover .arrow { transform: translateX(2px); }
 
 .body { padding: 20px 24px; }
 .line { font-size: 14px; color: var(--text-primary); }
@@ -42,10 +39,6 @@ a.door:hover .arrow { transform: translateX(2px); }
   font-size: 12px;
   color: var(--text-muted);
 }
-
-/* Stronger than --text-muted, so it stays above 4.5:1 at the door's 0.85 opacity. */
-.door[data-soon='true'] .soon,
-.door[data-soon='true'] .footer { color: color-mix(in srgb, var(--text-secondary) 75%, var(--text-primary)); }
 
 /* The research branch line, already drawn: same look as the research page, no entrance. */
 .branch { margin-top: 4px; }
@@ -67,7 +60,7 @@ a.door:hover .arrow { transform: translateX(2px); }
 }
 
 @media (max-width: 768px) {
-  .door, a.door:hover { width: 100%; transform: none; }
+  .door, .door:hover { width: 100%; transform: none; }
   .door:nth-child(even) { margin-left: 0; }
   .bar { height: 42px; }
   .body { padding: 18px 16px; }
@@ -76,10 +69,10 @@ a.door:hover .arrow { transform: translateX(2px); }
 
 @media (prefers-reduced-motion: reduce) {
   .door, .arrow { transition: none; }
-  a.door:hover { transform: rotate(var(--tilt)); }
-  a.door:hover .arrow { transform: none; }
+  .door:hover { transform: rotate(var(--tilt)); }
+  .door:hover .arrow { transform: none; }
   .pulse { animation: none; }
 }
 @media (prefers-reduced-motion: reduce) and (max-width: 768px) {
-  a.door:hover { transform: none; }
+  .door:hover { transform: none; }
 }

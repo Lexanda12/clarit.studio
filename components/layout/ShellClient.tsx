@@ -1,6 +1,7 @@
 'use client'
 
 import { homePanel, homeRole, homeStatus } from '@/lib/home'
+import { impact } from '@/lib/impact'
 import { deskCards, research } from '@/lib/research'
 import { site } from '@/lib/site'
 import Sidebar from './Sidebar'
@@ -9,7 +10,7 @@ import RightPanel from './RightPanel'
 import type { PanelItem } from './RightPanel'
 import AskMe from './AskMe'
 
-type ShellWorld = 'home' | 'design' | 'research'
+type ShellWorld = 'home' | 'design' | 'research' | 'impact'
 
 const sidebars: Record<ShellWorld, SidebarProps> = {
   home: {
@@ -33,6 +34,13 @@ const sidebars: Record<ShellWorld, SidebarProps> = {
     status: research.status,
     navLabel: 'notebook',
     nav: deskCards.map((c) => ({ href: `#${c.id}`, label: c.label })),
+  },
+  impact: {
+    world: 'impact',
+    role: impact.label,
+    status: impact.status,
+    navLabel: 'files',
+    nav: impact.files.map((f) => ({ href: `#${f.id}`, label: f.name })),
   },
 }
 
@@ -71,6 +79,12 @@ const panels: Record<ShellWorld, PanelItem[]> = {
         { label: 'LinkedIn', href: site.links.linkedin },
       ],
     },
+  ],
+  impact: [
+    { label: 'why', value: impact.why },
+    { label: 'areas', value: impact.areas },
+    { label: 'get involved', value: impact.getInvolved.label, isLink: true, href: impact.getInvolved.href },
+    { label: 'contact', value: site.email, isLink: true, href: `mailto:${site.email}` },
   ],
 }
 

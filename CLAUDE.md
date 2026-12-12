@@ -23,7 +23,7 @@ Geist via next/font, next-themes, Sanity (projects), Vercel.
 [200px sidebar] [content, text max 720px, centred] [260px info panel]
 Under 1100px the right panel hides. Under 768px the sidebar becomes a sticky top bar.
 Route groups: app/(site) = portfolio, app/studio = Sanity (isolated).
-Routes: /home (home), / and /about (design), /research (research). Impact comes next. Worlds are listed in lib/site.ts.
+Routes: /home (home), / and /about (design), /research (research), /impact (impact). Worlds are listed in lib/site.ts.
 Projects open inline on the home page. No project detail pages.
 
 ## Theme

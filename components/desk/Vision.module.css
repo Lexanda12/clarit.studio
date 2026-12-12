@@ -15,14 +15,14 @@
 }
 .when { color: var(--text-muted); }
 
-.next, .later { padding-left: 2ch; font-family: var(--font-mono); font-size: 13px; line-height: 1.3; color: var(--text-muted); }
-.next { margin-top: 8px; }
+.line { padding-left: 2ch; font-family: var(--font-mono); font-size: 13px; line-height: 1.3; color: var(--text-muted); }
+.now + .line { margin-top: 8px; }
 
 /* Plays once, on page load. The styles above are the finished state. */
 .now { animation: slideIn 400ms ease 300ms backwards; }
 .underline path { animation: draw 1s ease 700ms backwards; }
-.next { animation: fadeIn 400ms ease 1500ms backwards; }
-.later { animation: fadeIn 400ms ease 1800ms backwards; }
+.line { animation: fadeIn 400ms ease 1800ms backwards; }
+.now + .line { animation-delay: 1500ms; }
 
 @keyframes slideIn { from { opacity: 0; transform: translateX(-6px); } }
 @keyframes fadeIn { from { opacity: 0; } }
@@ -33,5 +33,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .now, .underline path, .next, .later, .dot { animation: none; }
+  .now, .underline path, .line, .dot { animation: none; }
 }

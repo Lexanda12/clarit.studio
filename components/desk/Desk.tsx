@@ -2,12 +2,18 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties, MouseEvent, PointerEvent, ReactNode } from 'react'
-import { deskCards, lensFilters, research } from '@/lib/research'
-import type { CardId, LensFilter } from '@/lib/research'
 import { useHash } from '@/lib/useHash'
 import styles from './Desk.module.css'
 
-const PREVIEW = 6
+export interface DeskCard {
+  /** Used as the URL hash. */
+  id: string
+  path: string
+  /** Short text at the right of the folded tab. */
+  tab: string
+  footer: string
+  body: ReactNode
+}
 
 // Folded tabs, in px. Each one overlaps the tab above by TAB_HEIGHT - TAB_PITCH.
 // The pitch leaves room for the tilt, so the next tab never reaches a label.
@@ -26,7 +32,7 @@ interface Point {
 }
 
 interface Drag {
-  id: CardId
+  id: string
   pointer: Point
   origin: Point
   moving: boolean
@@ -38,31 +44,17 @@ function pileSpot(index: number): Point {
 
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
-function items(n: number) {
-  return `${n} ${n === 1 ? 'item' : 'items'}`
-}
-
-function TitleLink({ title, link }: { title: string; link?: string }) {
-  if (!link) return <>{title}</>
-  return (
-    <a href={link} target="_blank" rel="noopener noreferrer">
-      {title} ↗
-    </a>
-  )
-}
-
-export default function Desk() {
+/** One open card, the rest folded into a pile of tabs. The first card is open by default. */
+export default function Desk({ cards }: { cards: DeskCard[] }) {
   const hash = useHash()
-  const open: CardId = deskCards.find((c) => `#${c.id}` === hash)?.id ?? 'lenses'
-  const [lens, setLens] = useState<LensFilter>('all')
-  const [showAll, setShowAll] = useState(false)
+  const open = (cards.find((c) => `#${c.id}` === hash) ?? cards[0])?.id
   // Tabs the visitor has dragged, oldest first: top-left corner within the desk.
-  const [moved, setMoved] = useState<{ id: CardId; at: Point }[]>([])
-  const [dragging, setDragging] = useState<CardId | null>(null)
+  const [moved, setMoved] = useState<{ id: string; at: Point }[]>([])
+  const [dragging, setDragging] = useState<string | null>(null)
 
   const desk = useRef<HTMLDivElement>(null)
   const tops = useRef(new Map<string, number>())
-  const lastOpen = useRef<CardId>(open)
+  const lastOpen = useRef(open)
   const settled = useRef(false)
   const drag = useRef<Drag | null>(null)
   const skipClick = useRef(false)
@@ -75,13 +67,13 @@ export default function Desk() {
   // When the open card changes, slide every card from its old place to its new one.
   useIsomorphicLayoutEffect(() => {
     if (!desk.current) return
-    const cards = Array.from(desk.current.querySelectorAll<HTMLElement>(':scope > section'))
+    const sections = Array.from(desk.current.querySelectorAll<HTMLElement>(':scope > section'))
     const before = tops.current
-    tops.current = new Map(cards.map((el) => [el.id, el.offsetTop]))
+    tops.current = new Map(sections.map((el) => [el.id, el.offsetTop]))
     if (lastOpen.current === open) return
     lastOpen.current = open
 
-    const opened = cards.find((el) => el.id === `card-${open}`)
+    const opened = sections.find((el) => el.id === `card-${open}`)
     if (opened) {
       const { top } = opened.getBoundingClientRect()
       const margin = parseFloat(getComputedStyle(opened).scrollMarginTop)
@@ -90,7 +82,7 @@ export default function Desk() {
 
     if (!settled.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const timing = { duration: 250, easing: 'ease' }
-    for (const el of cards) {
+    for (const el of sections) {
       const dy = (before.get(el.id) ?? el.offsetTop) - el.offsetTop
       if (dy) el.animate([{ translate: `0 ${dy}px` }, { translate: '0 0' }], timing)
     }
@@ -98,16 +90,16 @@ export default function Desk() {
   })
 
   // Cards keep their place in the DOM; on desktop, CSS order moves the open one below the pile.
-  const folded = deskCards.filter((c) => c.id !== open)
+  const folded = cards.filter((c) => c.id !== open)
 
-  function handleClick(e: MouseEvent<HTMLButtonElement>, id: CardId) {
+  function handleClick(e: MouseEvent<HTMLButtonElement>, id: string) {
     // The click that ends a drag is not a click on the tab. Keyboard clicks have detail 0.
     const endsDrag = skipClick.current && e.detail > 0
     skipClick.current = false
     if (!endsDrag && id !== open) window.location.assign(`#${id}`)
   }
 
-  function startDrag(e: PointerEvent<HTMLButtonElement>, id: CardId) {
+  function startDrag(e: PointerEvent<HTMLButtonElement>, id: string) {
     skipClick.current = false
     if (id === open || e.button !== 0 || !e.isPrimary || !window.matchMedia(CAN_DRAG).matches) return
     drag.current = {
@@ -144,121 +136,6 @@ export default function Desk() {
     setDragging(null)
   }
 
-  function pickLens(l: LensFilter) {
-    setLens(l)
-    setShowAll(false)
-  }
-
-  const works = lens === 'all' ? research.works : research.works.filter((w) => w.lenses.includes(lens))
-  const shownWorks = showAll ? works : works.slice(0, PREVIEW)
-
-  const content: Record<CardId, { count: number; body: ReactNode }> = {
-    lenses: {
-      count: works.length,
-      body: (
-        <>
-          <div className={styles.lenses} role="group" aria-label="Lens">
-            {lensFilters.map((l) => (
-              <button key={l} type="button" className={styles.lens} aria-pressed={lens === l} onClick={() => pickLens(l)}>
-                {l}
-              </button>
-            ))}
-          </div>
-          <p className={styles.query} aria-live="polite">{`query: lens = ${lens}`}</p>
-          <ul className={styles.works}>
-            {shownWorks.map((w) => (
-              <li key={w.title} title={`${w.title} · ${w.meta}`}>
-                {w.link ? (
-                  <a href={w.link} target="_blank" rel="noopener noreferrer" className={styles.workTitle}>
-                    <span>{w.title}</span> ↗
-                  </a>
-                ) : (
-                  <span className={styles.workTitle}><span>{w.title}</span></span>
-                )}
-                <span className={styles.workMeta}>{w.meta}</span>
-              </li>
-            ))}
-          </ul>
-          {works.length > PREVIEW && (
-            <button type="button" className={styles.more} aria-expanded={showAll} onClick={() => setShowAll(!showAll)}>
-              {showAll ? 'show less' : `show all ${works.length}`}
-            </button>
-          )}
-        </>
-      ),
-    },
-    question: {
-      count: 1,
-      body: (
-        <>
-          <h3 className={styles.heading}>{research.question.title}</h3>
-          <p>{research.question.body}</p>
-          <p className={styles.edge}>{research.question.edge}</p>
-        </>
-      ),
-    },
-    roadmap: {
-      count: research.roadmap.length,
-      body: (
-        <dl className={styles.rows}>
-          {research.roadmap.map((r) => (
-            <div key={r.when} className={styles.roadmapRow}>
-              <dt className={styles.muted}>{r.when}</dt>
-              <dd>
-                <p className={styles.title}>{r.title}</p>
-                <p>{r.body}</p>
-              </dd>
-            </div>
-          ))}
-        </dl>
-      ),
-    },
-    notes: {
-      count: research.notes.length,
-      body: (
-        <ul className={styles.rows}>
-          {research.notes.map((n) => (
-            <li key={n.title}>
-              <p className={styles.muted}>{n.outlet ? `${n.date} · ${n.outlet}` : n.date}</p>
-              <p className={styles.title}><TitleLink title={n.title} link={n.link} /></p>
-              <p>{n.body}</p>
-            </li>
-          ))}
-        </ul>
-      ),
-    },
-    data: {
-      count: research.data.stats.length,
-      body: (
-        <>
-          <h3 className={styles.heading}>{research.data.title}</h3>
-          <div className={styles.stats}>
-            {research.data.stats.map((s) => (
-              <div key={s.label} className={styles.stat}>
-                <p className={styles.statValue}>{s.value}</p>
-                <p className={styles.statLabel}>{s.label}</p>
-              </div>
-            ))}
-          </div>
-          <p className={styles.muted}>{research.data.note}</p>
-        </>
-      ),
-    },
-    origin: { count: 1, body: <p>{research.origin}</p> },
-    people: {
-      count: research.people.length,
-      body: (
-        <ul className={styles.rows}>
-          {research.people.map((p) => (
-            <li key={p.text}>
-              {p.href ? <a href={p.href} className={styles.title}>{p.text}</a> : p.text}
-            </li>
-          ))}
-        </ul>
-      ),
-    },
-  }
-
   const deskVars = {
     '--tab-height': `${TAB_HEIGHT}px`,
     '--tab-overlap': `${TAB_HEIGHT - TAB_PITCH}px`,
@@ -272,8 +149,7 @@ export default function Desk() {
       {moved.length > 0 && (
         <button type="button" className={styles.tidy} onClick={() => setMoved([])}>tidy desk</button>
       )}
-      {deskCards.map((c) => {
-        const { count, body } = content[c.id]
+      {cards.map((c) => {
         const isOpen = c.id === open
         const place = folded.indexOf(c)
         const spot = pileSpot(place)
@@ -310,13 +186,13 @@ export default function Desk() {
                 onPointerCancel={endDrag}
               >
                 <span className={styles.dots} aria-hidden="true"><i /><i /></span>
-                <span>{`research/${c.id}`}</span>
-                {!isOpen && <span className={styles.count}>{items(count)}</span>}
+                <span>{c.path}</span>
+                {!isOpen && <span className={styles.count}>{c.tab}</span>}
               </button>
             </h2>
             <div id={`panel-${c.id}`} role="region" aria-labelledby={`tab-${c.id}`} hidden={!isOpen}>
-              <div className={styles.body}>{body}</div>
-              <p className={styles.footer}>{`${items(count)} returned`}</p>
+              <div className={styles.body}>{c.body}</div>
+              <p className={styles.footer}>{c.footer}</p>
             </div>
           </section>
         )

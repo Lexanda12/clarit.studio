@@ -18,6 +18,9 @@
 .summary:focus-visible { outline: 1px solid var(--text-secondary); outline-offset: 2px; }
 
 .index { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+/* --text-muted drops under 4.5:1 on the hover background, so nudge it. */
+.summary:hover .index,
+.summary:hover .metric:not(.metricLive) { color: color-mix(in srgb, var(--text-muted) 95%, var(--text-primary)); }
 .titleWrap { display: flex; gap: 12px; align-items: baseline; min-width: 0; }
 .title { font-size: 15px; color: var(--text-primary); }
 .descriptor { font-size: 13px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

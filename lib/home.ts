@@ -1,9 +1,10 @@
+import { impact } from './impact'
 import { projects } from './projects'
 import { research } from './research'
 import type { World } from './site'
 
 export interface Door {
-  /** Path, link and "soon" come from the matching entry in site.worlds. */
+  /** Path and link come from the matching entry in site.worlds. */
   world: World['key']
   line: string
   meta?: string
@@ -44,7 +45,7 @@ export const doors: Door[] = [
   {
     world: 'impact',
     line: 'Petros and work for people and communities.',
-    footerLeft: 'coming next',
+    footerLeft: `${impact.files.length} files`,
     footerRight: 'impact.eniolaalex.com',
   },
 ]

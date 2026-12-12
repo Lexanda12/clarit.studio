@@ -9,7 +9,7 @@ const worlds: World[] = [
   { key: 'home', label: '~/home', href: '/home' },
   { key: 'design', label: '~/design', href: '/' },
   { key: 'research', label: '~/research', href: '/research' },
-  { key: 'impact', label: '~/impact', href: null, soon: true },
+  { key: 'impact', label: '~/impact', href: '/impact' },
 ]
 
 export const site = {
