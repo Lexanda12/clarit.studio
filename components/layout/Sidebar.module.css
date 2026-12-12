@@ -52,7 +52,7 @@ a.world:hover, .world[aria-current] { color: var(--text-primary); }
   .world { padding: 0; }
   .world small { margin-left: 0; }
   .label { display: none; }
-  .nav { grid-area: nav; padding: 0; border-top: none; display: flex; gap: 20px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .nav { grid-area: nav; padding: 0; border-top: none; display: flex; gap: 20px; min-width: 0; overflow-x: auto; scrollbar-width: none; padding-right: 32px; mask-image: linear-gradient(to right, black calc(100% - 32px), transparent); }
   .nav :global(.side-link) { padding: 6px 0; }
   .footer { display: contents; }
   .copy { grid-area: copy; justify-self: end; }

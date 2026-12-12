@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import type { CSSProperties, ReactNode } from 'react'
+import type { CSSProperties, MouseEvent, PointerEvent, ReactNode } from 'react'
 import { deskCards, lensFilters, research } from '@/lib/research'
 import type { CardId, LensFilter } from '@/lib/research'
 import { useHash } from '@/lib/useHash'
@@ -9,15 +9,31 @@ import styles from './Desk.module.css'
 
 const PREVIEW = 6
 
-// Degrees. Neighbours stay within 1deg of each other so a tab never covers the next one's text.
-const tilts: Record<CardId, number> = {
-  lenses: -0.5,
-  question: 0.4,
-  roadmap: -0.6,
-  notes: 0.3,
-  data: -0.4,
-  origin: 0.5,
-  people: -0.3,
+// Folded tabs, in px. Each one overlaps the tab above by TAB_HEIGHT - TAB_PITCH.
+// The pitch leaves room for the tilt, so the next tab never reaches a label.
+const TAB_HEIGHT = 46
+const TAB_PITCH = 42
+const TAB_SHIFT = 18
+// Degrees, by place in the pile.
+const TILTS = [-1.2, 0.9, -1.4, 1.1, -0.9, 1.3]
+
+const DRAG_THRESHOLD = 4
+const CAN_DRAG = '(min-width: 1100px) and (prefers-reduced-motion: no-preference)'
+
+interface Point {
+  x: number
+  y: number
+}
+
+interface Drag {
+  id: CardId
+  pointer: Point
+  origin: Point
+  moving: boolean
+}
+
+function pileSpot(index: number): Point {
+  return { x: index % 2 === 1 ? TAB_SHIFT : 0, y: index * TAB_PITCH }
 }
 
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
@@ -40,11 +56,16 @@ export default function Desk() {
   const open: CardId = deskCards.find((c) => `#${c.id}` === hash)?.id ?? 'lenses'
   const [lens, setLens] = useState<LensFilter>('all')
   const [showAll, setShowAll] = useState(false)
+  // Tabs the visitor has dragged, oldest first: top-left corner within the desk.
+  const [moved, setMoved] = useState<{ id: CardId; at: Point }[]>([])
+  const [dragging, setDragging] = useState<CardId | null>(null)
 
   const desk = useRef<HTMLDivElement>(null)
   const tops = useRef(new Map<string, number>())
   const lastOpen = useRef<CardId>(open)
   const settled = useRef(false)
+  const drag = useRef<Drag | null>(null)
+  const skipClick = useRef(false)
 
   useEffect(() => {
     const id = requestAnimationFrame(() => { settled.current = true })
@@ -54,7 +75,7 @@ export default function Desk() {
   // When the open card changes, slide every card from its old place to its new one.
   useIsomorphicLayoutEffect(() => {
     if (!desk.current) return
-    const cards = Array.from(desk.current.children).filter((el): el is HTMLElement => el instanceof HTMLElement)
+    const cards = Array.from(desk.current.querySelectorAll<HTMLElement>(':scope > section'))
     const before = tops.current
     tops.current = new Map(cards.map((el) => [el.id, el.offsetTop]))
     if (lastOpen.current === open) return
@@ -76,8 +97,51 @@ export default function Desk() {
     opened?.querySelector('[role="region"]')?.animate([{ opacity: 0 }, { opacity: 1 }], timing)
   })
 
-  function openCard(id: CardId) {
-    if (id !== open) window.location.assign(`#${id}`)
+  // Cards keep their place in the DOM; on desktop, CSS order moves the open one below the pile.
+  const folded = deskCards.filter((c) => c.id !== open)
+
+  function handleClick(e: MouseEvent<HTMLButtonElement>, id: CardId) {
+    // The click that ends a drag is not a click on the tab. Keyboard clicks have detail 0.
+    const endsDrag = skipClick.current && e.detail > 0
+    skipClick.current = false
+    if (!endsDrag && id !== open) window.location.assign(`#${id}`)
+  }
+
+  function startDrag(e: PointerEvent<HTMLButtonElement>, id: CardId) {
+    skipClick.current = false
+    if (id === open || e.button !== 0 || !e.isPrimary || !window.matchMedia(CAN_DRAG).matches) return
+    drag.current = {
+      id,
+      pointer: { x: e.clientX, y: e.clientY },
+      origin: moved.find((m) => m.id === id)?.at ?? pileSpot(folded.findIndex((c) => c.id === id)),
+      moving: false,
+    }
+  }
+
+  function moveDrag(e: PointerEvent<HTMLButtonElement>) {
+    const d = drag.current
+    if (!d || !desk.current) return
+    const dx = e.clientX - d.pointer.x
+    const dy = e.clientY - d.pointer.y
+    if (!d.moving) {
+      if (Math.hypot(dx, dy) <= DRAG_THRESHOLD) return
+      d.moving = true
+      skipClick.current = true
+      e.currentTarget.setPointerCapture(e.pointerId)
+      setDragging(d.id)
+    }
+    const maxX = desk.current.clientWidth - (e.currentTarget.offsetWidth + 2)
+    const maxY = desk.current.clientHeight - TAB_HEIGHT
+    const at = {
+      x: Math.min(Math.max(d.origin.x + dx, 0), maxX),
+      y: Math.min(Math.max(d.origin.y + dy, 0), maxY),
+    }
+    setMoved((prev) => [...prev.filter((m) => m.id !== d.id), { id: d.id, at }])
+  }
+
+  function endDrag() {
+    drag.current = null
+    setDragging(null)
   }
 
   function pickLens(l: LensFilter) {
@@ -195,22 +259,40 @@ export default function Desk() {
     },
   }
 
-  // Cards keep their place in the DOM; on desktop, CSS order moves the open one below the pile.
-  const folded = deskCards.filter((c) => c.id !== open)
+  const deskVars = {
+    '--tab-height': `${TAB_HEIGHT}px`,
+    '--tab-overlap': `${TAB_HEIGHT - TAB_PITCH}px`,
+    '--tab-shift': `${TAB_SHIFT}px`,
+    // Keeps a dragged tab on the desk when a shorter card opens.
+    '--reach': `${Math.max(0, ...moved.map((m) => m.at.y + TAB_HEIGHT))}px`,
+  } as CSSProperties
 
   return (
-    <div ref={desk} className={styles.desk}>
+    <div ref={desk} className={styles.desk} style={deskVars}>
+      {moved.length > 0 && (
+        <button type="button" className={styles.tidy} onClick={() => setMoved([])}>tidy desk</button>
+      )}
       {deskCards.map((c) => {
         const { count, body } = content[c.id]
         const isOpen = c.id === open
-        const vars = { '--tilt': `${tilts[c.id]}deg` } as CSSProperties
+        const place = folded.indexOf(c)
+        const spot = pileSpot(place)
+        const movedIndex = isOpen ? -1 : moved.findIndex((m) => m.id === c.id)
+        const at = moved[movedIndex]?.at ?? spot
+        const vars = {
+          '--tilt': `${TILTS[place] ?? 0}deg`,
+          '--dx': `${at.x - spot.x}px`,
+          '--dy': `${at.y - spot.y}px`,
+          '--z': isOpen ? 10 : movedIndex >= 0 ? 20 + movedIndex : place + 1,
+        } as CSSProperties
         return (
           <section
             key={c.id}
             id={`card-${c.id}`}
             className={styles.card}
             data-open={isOpen}
-            data-shifted={folded.indexOf(c) % 2 === 1}
+            data-shifted={place % 2 === 1}
+            data-dragging={dragging === c.id}
             style={vars}
           >
             <h2>
@@ -221,7 +303,11 @@ export default function Desk() {
                 aria-expanded={isOpen}
                 aria-disabled={isOpen}
                 aria-controls={`panel-${c.id}`}
-                onClick={() => openCard(c.id)}
+                onClick={(e) => handleClick(e, c.id)}
+                onPointerDown={(e) => startDrag(e, c.id)}
+                onPointerMove={moveDrag}
+                onPointerUp={endDrag}
+                onPointerCancel={endDrag}
               >
                 <span className={styles.dots} aria-hidden="true"><i /><i /></span>
                 <span>{`research/${c.id}`}</span>

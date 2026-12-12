@@ -18,16 +18,15 @@
   transform: rotate(var(--tilt));
   transition: transform 250ms ease, width 250ms ease, margin-left 250ms ease;
   scroll-margin-top: 24px;
+  z-index: var(--z);
   overflow-wrap: anywhere;
-  margin-bottom: -6px;
+  margin-bottom: calc(-1 * var(--tab-overlap));
 }
-.card[data-shifted='true'] { margin-left: 18px; }
+.card[data-shifted='true'] { margin-left: var(--tab-shift); }
 .card[data-open='false']:hover { transform: translateY(-2px) rotate(0deg); }
-.card[data-open='false']:focus-within { z-index: 1; }
 .card[data-open='true'] {
   order: 1;
   position: relative;
-  z-index: 1;
   width: 100%;
   margin-bottom: 0;
   transform: none;
@@ -37,11 +36,11 @@
 .card h2 { font-size: 12px; font-weight: 400; }
 .bar {
   width: 100%;
-  height: 32px;
+  height: calc(var(--tab-height) - 2px);
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 0 16px 6px; /* keeps the label clear of the next tab's overlap */
+  padding: 0 16px var(--tab-overlap); /* centres the label in the visible part */
   background: none;
   border: 0;
   border-radius: 5px;
@@ -52,7 +51,8 @@
   transition: color 150ms ease;
 }
 .bar:hover, .card[data-open='true'] .bar { color: var(--text-primary); }
-.card[data-open='true'] .bar { padding-bottom: 0; cursor: default; }
+.card[data-open='true'] .bar { height: 32px; padding-bottom: 0; cursor: default; }
+.card[data-open='false'] .bar:focus-visible { outline-offset: -5px; }
 .card[data-open='true'] h2 { border-bottom: 1px solid var(--border); }
 .dots { display: flex; gap: 6px; }
 .dots i { width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--text-muted); }
@@ -127,15 +127,43 @@
 }
 .more:hover { color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; }
 
+.tidy { display: none; }
+
+/* Same condition as CAN_DRAG in Desk.tsx. */
+@media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
+  .desk { min-height: var(--reach); }
+  .card[data-open='false'] { transform: translate(var(--dx), var(--dy)) rotate(var(--tilt)); }
+  .card[data-open='false']:hover { transform: translate(var(--dx), calc(var(--dy) - 2px)) rotate(0deg); }
+  .card[data-open='false'] .bar { cursor: grab; touch-action: none; user-select: none; }
+  .card[data-dragging='true'],
+  .card[data-dragging='true']:hover { transform: translate(var(--dx), var(--dy)); transition: none; }
+  .card[data-dragging='true'] .bar { cursor: grabbing; }
+  .tidy {
+    display: block;
+    position: absolute;
+    top: -28px;
+    right: 0;
+    background: none;
+    border: 0;
+    font: inherit;
+    font-size: 12px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color 150ms ease;
+  }
+  .tidy:hover { color: var(--text-primary); }
+}
+
 /* Accordion: cards stay in order and open in place. */
 @media (max-width: 768px) {
   .desk { gap: 8px; }
   .card, .card[data-open='true'] { order: 0; width: 100%; margin: 0; box-shadow: none; scroll-margin-top: 152px; }
   .card, .card[data-open='false']:hover { transform: none; }
   .card[data-shifted='true'] { margin-left: 0; }
-  .bar { height: 42px; padding-bottom: 0; }
-  .works li { gap: 14px; }
-  .workTitle { max-width: 60%; }
+  .bar, .card[data-open='true'] .bar { height: 42px; padding-bottom: 0; }
+  .works li { display: block; padding: 10px 0; white-space: normal; }
+  .workTitle { display: block; max-width: none; }
+  .workMeta { display: block; text-align: left; }
   .body { padding: 20px 16px; }
   .footer { padding: 10px 16px; }
 }
