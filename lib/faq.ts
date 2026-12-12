@@ -96,7 +96,7 @@ export const faqs: Faq[] = [
     question: 'What did he study?',
     keywords: ['education', 'study', 'studied', 'degree', 'university', 'school', 'pharmacology', 'berkeley', 'unilag'],
     answer:
-      'A B.Sc. in Pharmacology from the University of Lagos, and the UC Berkeley Management, Entrepreneurship & Technology (M.E.T.) program.',
+      'A B.Sc. in Pharmacology from the University of Lagos, and the Sutardja Center for Entrepreneurship & Technology (SCET) programme at UC Berkeley.',
   },
   {
     id: 'timezone',

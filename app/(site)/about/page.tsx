@@ -55,7 +55,7 @@ const recognition = [
   'Top 20, TechCabal Battlefield at Moonshot 2025',
   'First Runner-Up, Nithub Innovation Fair 2026',
   '2nd Runner-Up of 10 teams, Nithub × Meta Hack for Health 2025',
-  'Spotlight talk on Precision, CoGSAYR Africa Summit',
+  "Plenary speaker, CoGSAYR Africa Summit 2026: 'The science of genomics: the one-way ticket to taking the guesswork out of your skincare routine'",
   'Selected for Paystack SMB Launchpad (Cohort 1), Nithub Accelerator, Brave Fellowship, TechCabal Moonshot and OFO Founder Fellowship',
   '25 under 25, SME 100 Nigeria — Health & Skincare',
   'Africa Healthcare Innovation Fellow, Innovate Health Africa, 2025',
