@@ -13,7 +13,7 @@ export interface Door {
   footerRight: string
 }
 
-export const homeRole = 'Lagos'
+export const homeRole = 'Design engineer, founder, researcher'
 export const homeStatus = 'Open to work'
 
 export const homePanel = {
