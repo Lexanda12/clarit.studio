@@ -1,18 +1,21 @@
 import type { CSSProperties } from 'react'
 import { doors, home } from '@/lib/home'
 import type { Door } from '@/lib/home'
-import { site } from '@/lib/site'
+import WorldLink from '@/components/layout/WorldLink'
+import { getWorld } from '@/lib/site'
 import s from './home.module.css'
 
 // Degrees, top door first.
 const TILTS = [-1, 1, -0.8]
 
-function DoorContent({ door, path }: { door: Door; path: string }) {
+function DoorContent({ door }: { door: Door }) {
+  const world = getWorld(door.world)
+
   return (
     <>
       <div className={s.bar}>
         <span className={s.dots} aria-hidden="true"><i /><i /></span>
-        <h2>{path}</h2>
+        <h2>{world.label}</h2>
         <span className={s.arrow} aria-hidden="true">→</span>
       </div>
       <div className={s.body}>
@@ -35,7 +38,7 @@ function DoorContent({ door, path }: { door: Door; path: string }) {
       </div>
       <div className={s.footer}>
         <span>{door.footerLeft}</span>
-        <span>{door.footerRight}</span>
+        <span>{world.host}</span>
       </div>
     </>
   )
@@ -47,17 +50,16 @@ export default function HomePage() {
       <h1 className={s.headline}>{home.headline}</h1>
       <p className={s.intro}>{home.intro}</p>
       <div className={s.doors}>
-        {doors.map((door, i) => {
-          const world = site.worlds.find((w) => w.key === door.world)
-          if (!world?.href) return null
-          const style = { '--tilt': `${TILTS[i] ?? 0}deg` } as CSSProperties
-          // Each world has its own root layout, so doors are full page loads.
-          return (
-            <a key={door.world} href={world.href} className={`plain-link ${s.door}`} style={style}>
-              <DoorContent door={door} path={world.label} />
-            </a>
-          )
-        })}
+        {doors.map((door, i) => (
+          <WorldLink
+            key={door.world}
+            world={door.world}
+            className={`plain-link ${s.door}`}
+            style={{ '--tilt': `${TILTS[i] ?? 0}deg` } as CSSProperties}
+          >
+            <DoorContent door={door} />
+          </WorldLink>
+        ))}
       </div>
     </div>
   )

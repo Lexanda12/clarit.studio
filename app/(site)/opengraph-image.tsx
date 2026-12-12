@@ -75,7 +75,7 @@ export default async function OpengraphImage() {
           }}
         >
           <div>Lagos · Remote worldwide</div>
-          <div>eniolaalex.vercel.app</div>
+          <div>eniolaalex.com</div>
         </div>
       </div>
     ),

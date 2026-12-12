@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import Desk from '@/components/desk/Desk'
+import WorldLink from '@/components/layout/WorldLink'
 import { deskCards, lensFilters, research } from '@/lib/research'
 import type { CardId, LensFilter } from '@/lib/research'
 import s from './ResearchDesk.module.css'
@@ -133,7 +134,7 @@ export default function ResearchDesk() {
         <ul className={s.rows}>
           {research.people.map((p) => (
             <li key={p.text}>
-              {p.href ? <a href={p.href} className={s.title}>{p.text}</a> : p.text}
+              {p.world ? <WorldLink world={p.world} className={s.title}>{p.text}</WorldLink> : p.text}
             </li>
           ))}
         </ul>

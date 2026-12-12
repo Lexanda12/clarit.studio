@@ -2,10 +2,12 @@ import type { Metadata } from 'next'
 import '../globals.css'
 import ShellClient from '@/components/layout/ShellClient'
 import ThemeProvider from '@/components/layout/ThemeProvider'
+import { worldUrl } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Impact · Eniola Alex',
-  robots: { index: false, follow: false },
+  metadataBase: new URL(worldUrl('impact')),
+  alternates: { canonical: '/' },
 }
 
 export default function ImpactLayout({

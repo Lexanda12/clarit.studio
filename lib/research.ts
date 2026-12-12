@@ -1,3 +1,5 @@
+import type { World } from './site'
+
 export type Lens = 'pharmacology' | 'genomics' | 'skin health' | 'technology'
 export type LensFilter = 'all' | Lens
 
@@ -29,7 +31,7 @@ export interface ResearchStat {
 
 export interface Person {
   text: string
-  href?: string
+  world?: World['key']
 }
 
 export const lensFilters: LensFilter[] = ['all', 'pharmacology', 'genomics', 'skin health', 'technology']
@@ -157,7 +159,7 @@ const people: Person[] = [
   { text: 'Dr Isima Sobande: dermatologist, co-founder and CMO, Precision' },
   { text: '15+ partner dermatologists and clinics' },
   { text: 'B.Sc. Pharmacology, Therapeutics and Toxicology, University of Lagos' },
-  { text: 'Design engineer → design.eniolaalex.com', href: '/' },
+  { text: 'Design engineer → design.eniolaalex.com', world: 'design' },
 ]
 
 export const research = {

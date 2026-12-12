@@ -26,6 +26,16 @@ Route groups: app/(site) = portfolio, app/studio = Sanity (isolated).
 Routes: /home (home), / and /about (design), /research (research), /impact (impact). Worlds are listed in lib/site.ts.
 Projects open inline on the home page. No project detail pages.
 
+## Domains
+proxy.ts serves each world at "/" of its own host (a rewrite, not a redirect):
+- eniolaalex.com = /home
+- design.eniolaalex.com = / and /about
+- research.eniolaalex.com = /research
+- impact.eniolaalex.com = /impact
+A world's path on the wrong host gets a 308 redirect to the right one.
+localhost and *.vercel.app use the plain paths, with no rewriting.
+Links between worlds go through the helper: worldHref() in lib/site.ts, used by components/layout/WorldLink.tsx. Never hardcode a link to another world.
+
 ## Theme
 Light, dark and system. Default: system. next-themes with attribute="data-theme".
 All colours come from CSS variables in app/globals.css. Never hardcode hex in components.

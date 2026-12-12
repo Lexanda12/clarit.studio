@@ -4,14 +4,13 @@ import { research } from './research'
 import type { World } from './site'
 
 export interface Door {
-  /** Path and link come from the matching entry in site.worlds. */
+  /** Path, link and address come from the matching entry in site.worlds. */
   world: World['key']
   line: string
   meta?: string
   /** Shows the research branch line ("starting with skin health · now") as the meta. */
   branch?: { lead: string; focus: string }
   footerLeft: string
-  footerRight: string
 }
 
 export const homeRole = 'Design engineer, founder, researcher'
@@ -33,19 +32,16 @@ export const doors: Door[] = [
     line: 'Design engineer. From Figma to production.',
     meta: '6 years · fintech, edtech, healthtech, SaaS',
     footerLeft: `${projects.length} projects`,
-    footerRight: 'design.eniolaalex.com',
   },
   {
     world: 'research',
     line: 'Advancing precision medicine in Africa.',
     branch: research.branch.now,
     footerLeft: `${research.works.length} works`,
-    footerRight: 'research.eniolaalex.com',
   },
   {
     world: 'impact',
     line: 'Petros and work for people and communities.',
     footerLeft: `${impact.files.length} files`,
-    footerRight: 'impact.eniolaalex.com',
   },
 ]

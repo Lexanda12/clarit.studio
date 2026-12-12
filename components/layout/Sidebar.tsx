@@ -9,6 +9,7 @@ import StatusBadge from './StatusBadge'
 import LocalTime from './LocalTime'
 import CopyEmail from './CopyEmail'
 import ThemeToggle from './ThemeToggle'
+import WorldLink from './WorldLink'
 import s from './Sidebar.module.css'
 
 interface NavItem {
@@ -30,7 +31,6 @@ export default function Sidebar({ world, role, status, nav, navLabel }: SidebarP
   const hash = useHash()
   // With no matching hash, the first section is the open one.
   const activeHash = nav.some((item) => item.href === hash) ? hash : nav[0]?.href
-  const worldHref = site.worlds.find((w) => w.key === world)?.href ?? '/'
 
   function isActive(href: string) {
     if (href.startsWith('#')) return href === activeHash
@@ -40,11 +40,11 @@ export default function Sidebar({ world, role, status, nav, navLabel }: SidebarP
   return (
     <aside className={s.sidebar}>
       <div className={s.identity}>
-        {nav[0]?.href.startsWith('#') ? (
-          // A soft navigation would drop the hash without firing hashchange.
-          <a href={worldHref} className={`plain-link ${s.name}`}>{site.name}</a>
+        {nav[0]?.href.startsWith('/') ? (
+          <Link href={nav[0].href} className={`plain-link ${s.name}`}>{site.name}</Link>
         ) : (
-          <Link href={worldHref} className={`plain-link ${s.name}`}>{site.name}</Link>
+          // With hash sections, a soft navigation would drop the hash without firing hashchange.
+          <WorldLink world={world} className={`plain-link ${s.name}`}>{site.name}</WorldLink>
         )}
         <div className={s.role}>
           {role}
@@ -62,11 +62,10 @@ export default function Sidebar({ world, role, status, nav, navLabel }: SidebarP
           if (w.key === world) {
             return <span key={w.key} className={s.world} aria-current="true">{w.label}</span>
           }
-          if (w.soon || !w.href) {
+          if (w.soon) {
             return <span key={w.key} className={s.world} data-soon="true">{w.label} <small>soon</small></span>
           }
-          // Each world has its own root layout (later its own subdomain), so this is a full page load.
-          return <a key={w.key} href={w.href} className={`plain-link ${s.world}`}>{w.label}</a>
+          return <WorldLink key={w.key} world={w.key} className={`plain-link ${s.world}`}>{w.label}</WorldLink>
         })}
       </nav>
 
