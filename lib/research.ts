@@ -1,11 +1,13 @@
 import type { World } from './site'
 
 export type Lens = 'pharmacology' | 'genomics' | 'skin health' | 'technology'
-export type LensFilter = 'all' | Lens
+export type LensFilter = 'all' | 'publications' | Lens
+export type WorkStatus = 'published' | 'preprint' | 'in progress' | 'project'
 
 export interface Work {
   title: string
   meta: string
+  status?: WorkStatus
   lenses: Lens[]
   link?: string
 }
@@ -34,23 +36,47 @@ export interface Person {
   world?: World['key']
 }
 
-export const lensFilters: LensFilter[] = ['all', 'pharmacology', 'genomics', 'skin health', 'technology']
+export const lensFilters: LensFilter[] = ['all', 'publications', 'pharmacology', 'genomics', 'skin health', 'technology']
 
 const works: Work[] = [
   {
-    title: 'Adverse drug reaction reporting among nurses in Southwestern Nigeria',
-    meta: 'B.Sc. thesis · under review',
+    title: 'Evolutionary insight into global multidrug-resistant S. aureus strains isolated from blood',
+    meta: '16S rRNA comparative study · IRE Journals, vol. 9 (7), 2026 · second author',
+    status: 'published',
+    lenses: ['genomics', 'pharmacology'],
+    link: 'https://www.irejournals.com/paper-details/1713894',
+  },
+  {
+    title: 'In-silico evaluation of matrix gene RT-PCR primer and probe binding site stability in Influenza A (H5N1)',
+    meta: 'Preprint, Research Square · under review',
+    status: 'preprint',
+    lenses: ['genomics'],
+    link: 'https://doi.org/10.21203/rs.3.rs-10809207/v1',
+  },
+  {
+    title: 'Smart Bili-wrapper: a low-cost phototherapy device for low-resource settings',
+    meta: 'CMBES Proceedings, vol. 46, 2024 · presented at CMBES 42 and BMES 2023',
+    status: 'published',
+    lenses: ['technology'],
+    link: 'https://proceedings.cmbes.ca/index.php/proceedings/article/view/1062',
+  },
+  {
+    title: 'Cytochrome P450 enzymes: genetic variability and drug metabolism in Nigerian populations',
+    meta: 'Study',
+    status: 'in progress',
+    lenses: ['pharmacology', 'genomics'],
+  },
+  {
+    title: 'Knowledge, attitude and practice of nurses in South West Nigeria towards adverse drug reaction reporting',
+    meta: 'B.Sc. thesis, with Prof. I. Oreagba',
+    status: 'in progress',
     lenses: ['pharmacology'],
   },
   {
     title: 'Drug analysis with HPLC',
-    meta: 'Central Research Lab, University of Lagos',
+    meta: 'Central Research Lab, University of Lagos · 20+ pharmaceutical samples',
+    status: 'project',
     lenses: ['pharmacology'],
-  },
-  {
-    title: 'CYP450 skin pilot study',
-    meta: 'in progress',
-    lenses: ['pharmacology', 'genomics'],
   },
   {
     title: 'CoGSAYR Africa',
@@ -72,16 +98,12 @@ const works: Work[] = [
     title: 'Precision',
     meta: 'dermatology care platform · 500+ users · 15+ dermatologists and clinics in 9 cities',
     lenses: ['skin health', 'technology'],
+    link: 'https://tryprecisioncare.com',
   },
   {
     title: 'Precision skin health data model',
     meta: 'proposal to collect 2,000 skin data sets · Oxford Africa Conference ISF 2025',
     lenses: ['skin health', 'technology'],
-  },
-  {
-    title: 'Smart Biliwrapper',
-    meta: 'Rice360 Global Health · neonatal phototherapy · co-author',
-    lenses: ['technology'],
   },
   {
     title: 'Neowel',
@@ -172,6 +194,7 @@ export const research = {
   },
   formula: ['pharmacology', '+ genomics', '+ skin health', '+ technology', '= care that fits African biology'],
   status: 'Notebook open',
+  published: '2 papers · 1 preprint',
   focus: 'Skin outcomes',
   location: 'Lagos · Africa',
   works,
@@ -204,3 +227,9 @@ export const deskCards: { id: CardId; label: string }[] = [
   { id: 'origin', label: 'Origin' },
   { id: 'people', label: 'People' },
 ]
+
+export function worksFor(lens: LensFilter): Work[] {
+  if (lens === 'all') return works
+  if (lens === 'publications') return works.filter((w) => w.status === 'published' || w.status === 'preprint')
+  return works.filter((w) => w.lenses.includes(lens))
+}

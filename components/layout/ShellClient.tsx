@@ -69,6 +69,7 @@ const panels: Record<ShellWorld, PanelItem[]> = {
   ],
   research: [
     { label: 'formula', value: research.formula, highlightLast: true },
+    { label: 'published', value: research.published },
     { label: 'focus', value: research.focus },
     { label: 'location', value: research.location },
     { label: 'contact', value: site.email, isLink: true, href: `mailto:${site.email}` },

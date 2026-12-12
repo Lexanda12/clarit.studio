@@ -4,7 +4,7 @@ import { useState } from 'react'
 import type { ReactNode } from 'react'
 import Desk from '@/components/desk/Desk'
 import WorldLink from '@/components/layout/WorldLink'
-import { deskCards, lensFilters, research } from '@/lib/research'
+import { deskCards, lensFilters, research, worksFor } from '@/lib/research'
 import type { CardId, LensFilter } from '@/lib/research'
 import s from './ResearchDesk.module.css'
 
@@ -32,7 +32,7 @@ export default function ResearchDesk() {
     setShowAll(false)
   }
 
-  const works = lens === 'all' ? research.works : research.works.filter((w) => w.lenses.includes(lens))
+  const works = worksFor(lens)
   const shownWorks = showAll ? works : works.slice(0, PREVIEW)
 
   const content: Record<CardId, { count: number; body: ReactNode }> = {
@@ -50,7 +50,7 @@ export default function ResearchDesk() {
           <p className={s.query} aria-live="polite">{`query: lens = ${lens}`}</p>
           <ul className={s.works}>
             {shownWorks.map((w) => (
-              <li key={w.title} title={`${w.title} · ${w.meta}`}>
+              <li key={w.title} title={[w.title, w.meta, w.status].filter(Boolean).join(' · ')}>
                 {w.link ? (
                   <a href={w.link} target="_blank" rel="noopener noreferrer" className={s.workTitle}>
                     <span>{w.title}</span> ↗
@@ -58,7 +58,10 @@ export default function ResearchDesk() {
                 ) : (
                   <span className={s.workTitle}><span>{w.title}</span></span>
                 )}
-                <span className={s.workMeta}>{w.meta}</span>
+                <span className={s.workMeta}>
+                  <span>{w.meta}</span>
+                  {w.status && <>{' '}<span className={s.status}>{w.status}</span></>}
+                </span>
               </li>
             ))}
           </ul>

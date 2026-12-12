@@ -45,9 +45,10 @@
 .works { list-style: none; }
 .works li { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 8px 0; white-space: nowrap; }
 .works li + li { border-top: 1px dashed var(--border); }
-.workTitle { display: flex; gap: 6px; flex: 0 0 auto; max-width: 70%; color: var(--text-primary); }
-.workTitle span, .workMeta { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.workMeta { flex: 0 1 auto; font-size: 12px; color: var(--text-muted); text-align: right; }
+.workTitle { display: flex; gap: 6px; flex: 0 0 auto; max-width: 55%; color: var(--text-primary); }
+.workTitle span, .workMeta > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.workMeta { display: flex; align-items: baseline; gap: 10px; flex: 0 1 auto; min-width: 0; font-size: 12px; color: var(--text-muted); text-align: right; }
+.status { flex: none; padding: 0 6px; border: 1px solid var(--border); border-radius: 4px; font-size: 11px; line-height: 16px; }
 .more {
   margin-top: 14px;
   background: none;
@@ -64,4 +65,5 @@
   .works li { display: block; padding: 10px 0; white-space: normal; }
   .workTitle { display: block; max-width: none; }
   .workMeta { display: block; text-align: left; }
+  .status { display: inline-block; white-space: nowrap; }
 }
