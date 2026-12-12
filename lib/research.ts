@@ -3,8 +3,8 @@ import type { World } from './site'
 export type Lens = 'pharmacology' | 'genomics' | 'skin health' | 'technology'
 export type LensFilter = 'all' | 'publications' | Lens
 export type WorkStatus =
-  | 'published' | 'preprint' | 'in progress' | 'project'
-  | 'live' | 'proposal' | 'role' | 'vision' | 'venture' | 'essay'
+  | 'published' | 'preprint' | 'in progress' | 'completed' | 'project'
+  | 'live' | 'proposal' | 'role' | 'vision' | 'venture' | 'essay' | 'talk'
 
 export interface Work {
   title: string
@@ -57,7 +57,7 @@ const works: Work[] = [
   },
   {
     title: 'Smart Bili-wrapper: a low-cost phototherapy device for low-resource settings',
-    meta: 'CMBES Proceedings, vol. 46, 2024 · presented at CMBES 42 and BMES 2023',
+    meta: 'CMBES Proceedings, vol. 46, 2024 · BMES 2023 poster I-331 · last author',
     status: 'published',
     lenses: ['technology'],
     link: 'https://proceedings.cmbes.ca/index.php/proceedings/article/view/1062',
@@ -70,8 +70,8 @@ const works: Work[] = [
   },
   {
     title: 'Knowledge, attitude and practice of nurses in South West Nigeria towards adverse drug reaction reporting',
-    meta: 'B.Sc. thesis, with Prof. I. Oreagba',
-    status: 'in progress',
+    meta: 'B.Sc. dissertation, University of Lagos, 2024 · with Prof. I. Oreagba',
+    status: 'completed',
     lenses: ['pharmacology'],
   },
   {
@@ -82,7 +82,7 @@ const works: Work[] = [
   },
   {
     title: 'CoGSAYR Africa',
-    meta: 'Design Manager, LOC · spotlight talk, CoGSAYR Africa Summit 2026',
+    meta: 'Design Manager, Local Organising Committee · plenary speaker · CoGSAYR Africa Summit 2026',
     status: 'role',
     lenses: ['genomics'],
     link: 'https://bioinformaticsinstitute.africa/2026/01/31/strengthening-africas-genomics-ecosystem-abi-at-the-cogsayr-africa-summit-2026/',
@@ -137,6 +137,19 @@ const works: Work[] = [
     status: 'essay',
     lenses: ['technology'],
     link: 'https://alex-eniola4.medium.com/health-tech-9b6c878d0e3',
+  },
+  {
+    title: 'The science of genomics: the one-way ticket to taking the guesswork out of your skincare routine',
+    meta: 'Plenary talk · CoGSAYR Africa Summit 2026, Lagos',
+    status: 'talk',
+    lenses: ['genomics', 'skin health'],
+    link: 'https://bioinformaticsinstitute.africa/2026/01/31/strengthening-africas-genomics-ecosystem-abi-at-the-cogsayr-africa-summit-2026/',
+  },
+  {
+    title: 'Panelist, 10th Nigerian Society of Pharmacology Conference',
+    meta: 'University of Lagos, 2025 · Outstanding Panelist Award',
+    status: 'talk',
+    lenses: ['pharmacology'],
   },
 ]
 

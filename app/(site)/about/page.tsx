@@ -57,6 +57,10 @@ const recognition = [
   '2nd Runner-Up of 10 teams, Nithub × Meta Hack for Health 2025',
   'Spotlight talk on Precision, CoGSAYR Africa Summit',
   'Selected for Paystack SMB Launchpad (Cohort 1), Nithub Accelerator, Brave Fellowship, TechCabal Moonshot and OFO Founder Fellowship',
+  '25 under 25, SME 100 Nigeria — Health & Skincare',
+  'Africa Healthcare Innovation Fellow, Innovate Health Africa, 2025',
+  'Top 5 Innovator, Futurize Africa, 2023',
+  'Outstanding Panelist Award, 10th Nigerian Society of Pharmacology Conference',
 ]
 
 const press = [
@@ -130,7 +134,7 @@ export default function AboutPage() {
           <dt>education</dt>
           <dd>
             <ul className={s.list}>
-              <li><b>Management, Entrepreneurship & Technology (M.E.T.) program</b> · UC Berkeley</li>
+              <li><b>Sutardja Center for Entrepreneurship & Technology (SCET)</b>, UC Berkeley · Jan – Mar 2026</li>
               <li><b>B.Sc. Pharmacology</b> · University of Lagos</li>
             </ul>
           </dd>
