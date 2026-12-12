@@ -6,7 +6,7 @@ export interface World {
 }
 
 const worlds: World[] = [
-  { key: 'home', label: '~/home', href: null, soon: true },
+  { key: 'home', label: '~/home', href: '/home' },
   { key: 'design', label: '~/design', href: '/' },
   { key: 'research', label: '~/research', href: '/research' },
   { key: 'impact', label: '~/impact', href: null, soon: true },

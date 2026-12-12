@@ -1,5 +1,6 @@
 'use client'
 
+import { homePanel, homeRole, homeStatus } from '@/lib/home'
 import { deskCards, research } from '@/lib/research'
 import { site } from '@/lib/site'
 import Sidebar from './Sidebar'
@@ -8,9 +9,15 @@ import RightPanel from './RightPanel'
 import type { PanelItem } from './RightPanel'
 import AskMe from './AskMe'
 
-type ShellWorld = 'design' | 'research'
+type ShellWorld = 'home' | 'design' | 'research'
 
 const sidebars: Record<ShellWorld, SidebarProps> = {
+  home: {
+    world: 'home',
+    role: homeRole,
+    status: site.available ? homeStatus : null,
+    nav: [],
+  },
   design: {
     world: 'design',
     role: site.role,
@@ -30,6 +37,20 @@ const sidebars: Record<ShellWorld, SidebarProps> = {
 }
 
 const panels: Record<ShellWorld, PanelItem[]> = {
+  home: [
+    { label: 'now', value: homePanel.now },
+    { label: 'location', value: homePanel.location },
+    { label: 'contact', value: site.email, isLink: true, href: `mailto:${site.email}` },
+    {
+      label: 'elsewhere',
+      links: [
+        { label: 'GitHub', href: site.links.github },
+        { label: 'LinkedIn', href: site.links.linkedin },
+        { label: 'X', href: site.links.x },
+        { label: 'Medium', href: site.links.medium },
+      ],
+    },
+  ],
   design: [
     { label: 'Availability', value: site.available ? 'Open to remote roles' : 'Not available' },
     { label: 'Location', value: 'Lagos, Nigeria · Remote worldwide' },

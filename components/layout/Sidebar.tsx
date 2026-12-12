@@ -70,7 +70,7 @@ export default function Sidebar({ world, role, status, nav, navLabel }: SidebarP
         })}
       </nav>
 
-      <nav className={s.nav} aria-label="Main">
+      {nav.length > 0 && <nav className={s.nav} aria-label="Main">
         {navLabel && <div className={s.label}>{navLabel}</div>}
         {nav.map((item) => {
           const active = isActive(item.href)
@@ -84,7 +84,7 @@ export default function Sidebar({ world, role, status, nav, navLabel }: SidebarP
             </Link>
           )
         })}
-      </nav>
+      </nav>}
 
       <div className={s.footer}>
         <div className={s.copy}><CopyEmail /></div>
