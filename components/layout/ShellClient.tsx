@@ -22,7 +22,7 @@ const sidebars: Record<ShellWorld, SidebarProps> = {
   design: {
     world: 'design',
     role: site.role,
-    status: site.available ? 'Available for work' : null,
+    status: site.available ? site.status : null,
     nav: [
       { href: '/', label: 'Index' },
       { href: '/about', label: 'About' },

@@ -40,7 +40,7 @@ Links between worlds go through the helper: worldHref() in lib/site.ts, used by 
 Light, dark and system. Default: system. next-themes with attribute="data-theme".
 All colours come from CSS variables in app/globals.css. Never hardcode hex in components.
 Screenshots come in light and dark pairs: public/precision/light and public/precision/dark.
-Exception: app/(site)/opengraph-image.tsx hardcodes the dark-theme hex values, because the image generator can't read CSS variables. Keep them in sync with app/globals.css.
+Exception: lib/og.tsx (used by every opengraph-image.tsx) hardcodes the dark-theme hex values, because the image generator can't read CSS variables. Keep them in sync with app/globals.css.
 
 ## Site config
 Email, availability and links live in lib/site.ts only. Components read from there.

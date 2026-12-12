@@ -23,6 +23,7 @@ export const site = {
   role: 'Design Engineer',
   email: 'eniolaalex12@gmail.com',
   available: true,
+  status: 'Available for work',
   city: 'Lagos',
   timeZone: 'Africa/Lagos',
   links: {

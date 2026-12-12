@@ -1,14 +1,10 @@
-import type { Metadata } from 'next'
 import '../globals.css'
 import ShellClient from '@/components/layout/ShellClient'
 import ThemeProvider from '@/components/layout/ThemeProvider'
-import { worldUrl } from '@/lib/site'
+import { visionSentence, worldMetadata } from '@/lib/metadata'
+import { research } from '@/lib/research'
 
-export const metadata: Metadata = {
-  title: 'Research · Eniola Alex',
-  metadataBase: new URL(worldUrl('research')),
-  alternates: { canonical: '/' },
-}
+export const metadata = worldMetadata('research', 'Research · Eniola Alex', visionSentence(research.vision, research.branch.now))
 
 export default function ResearchLayout({
   children,

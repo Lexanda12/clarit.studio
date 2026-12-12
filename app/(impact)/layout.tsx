@@ -1,14 +1,10 @@
-import type { Metadata } from 'next'
 import '../globals.css'
 import ShellClient from '@/components/layout/ShellClient'
 import ThemeProvider from '@/components/layout/ThemeProvider'
-import { worldUrl } from '@/lib/site'
+import { impact } from '@/lib/impact'
+import { visionSentence, worldMetadata } from '@/lib/metadata'
 
-export const metadata: Metadata = {
-  title: 'Impact · Eniola Alex',
-  metadataBase: new URL(worldUrl('impact')),
-  alternates: { canonical: '/' },
-}
+export const metadata = worldMetadata('impact', 'Impact · Eniola Alex', visionSentence(impact.vision, impact.branch))
 
 export default function ImpactLayout({
   children,
