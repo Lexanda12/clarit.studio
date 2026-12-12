@@ -34,7 +34,7 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skips Next internals, the API, Sanity Studio, the share image and any file with an extension
+  // Skips Next internals, the API, Sanity Studio, every share image (/research/opengraph-image) and any file with an extension
   // (favicon.ico, robots.txt, sitemap.xml, images).
-  matcher: ['/((?!_next|_vercel|api|studio|opengraph-image|.*\\..*).*)'],
+  matcher: ['/((?!_next|_vercel|api|studio|.*opengraph-image|.*\\..*).*)'],
 }
