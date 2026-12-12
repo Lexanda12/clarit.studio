@@ -47,4 +47,5 @@ Motion is subtle and functional only: 150ms colour transitions, accordion
 height up to 350ms, icon rotation and a short staggered reveal inside an
 opened panel. All motion turns off under prefers-reduced-motion.
 No scroll reveals, parallax, custom cursor or entrance animations.
+Exception: the research vision block plays a one-time entrance (branch lines fade in, the skin health underline draws itself, the dot pulses). Keep it, and keep it off under prefers-reduced-motion.
 Visible focus rings.

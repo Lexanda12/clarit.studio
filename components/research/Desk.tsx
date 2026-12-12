@@ -11,8 +11,8 @@ const PREVIEW = 6
 
 // Folded tabs, in px. Each one overlaps the tab above by TAB_HEIGHT - TAB_PITCH.
 // The pitch leaves room for the tilt, so the next tab never reaches a label.
-const TAB_HEIGHT = 46
-const TAB_PITCH = 42
+const TAB_HEIGHT = 43
+const TAB_PITCH = 39
 const TAB_SHIFT = 18
 // Degrees, by place in the pile.
 const TILTS = [-1.2, 0.9, -1.4, 1.1, -0.9, 1.3]
