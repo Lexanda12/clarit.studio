@@ -161,7 +161,12 @@ const people: Person[] = [
 
 export const research = {
   label: 'Research',
-  mission: 'Advancing precision medicine in Africa, starting with skin health.',
+  vision: 'Advancing precision medicine in Africa.',
+  branch: {
+    now: { lead: 'starting with ', focus: 'skin health' },
+    next: 'clinical dataset',
+    later: 'genomics',
+  },
   formula: ['pharmacology', '+ genomics', '+ skin health', '+ technology', '= care that fits African biology'],
   status: 'Notebook open',
   focus: 'Skin outcomes',

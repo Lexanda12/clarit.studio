@@ -1,0 +1,37 @@
+.vision { margin-bottom: 40px; }
+.headline { font-size: 20px; line-height: 1.5; font-weight: 400; color: var(--text-primary); }
+
+.now { margin-top: 12px; font-family: var(--font-mono); font-size: 14px; line-height: 1.7; color: var(--text-secondary); }
+.focus { position: relative; display: inline-block; color: var(--text-primary); }
+.underline { position: absolute; left: 0; bottom: -5px; width: 100%; height: 10px; overflow: visible; pointer-events: none; }
+.underline path { fill: none; stroke: var(--status); stroke-width: 2px; stroke-linecap: round; stroke-dasharray: 1; }
+.dot {
+  display: inline-block;
+  width: 6px; height: 6px; border-radius: 50%;
+  margin: 0 8px 0 6px;
+  vertical-align: middle;
+  background: var(--status);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+.when { color: var(--text-muted); }
+
+.next, .later { padding-left: 2ch; font-family: var(--font-mono); font-size: 13px; line-height: 1.3; color: var(--text-muted); }
+.next { margin-top: 8px; }
+
+/* Plays once, on page load. The styles above are the finished state. */
+.now { animation: slideIn 400ms ease 300ms backwards; }
+.underline path { animation: draw 1s ease 700ms backwards; }
+.next { animation: fadeIn 400ms ease 1500ms backwards; }
+.later { animation: fadeIn 400ms ease 1800ms backwards; }
+
+@keyframes slideIn { from { opacity: 0; transform: translateX(-6px); } }
+@keyframes fadeIn { from { opacity: 0; } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--status) 55%, transparent); }
+  50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--status) 0%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .now, .underline path, .next, .later, .dot { animation: none; }
+}
