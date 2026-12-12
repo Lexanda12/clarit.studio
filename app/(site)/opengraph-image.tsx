@@ -13,7 +13,7 @@ const c = {
   border: '#1e1e1e',
   primary: '#ededed',
   secondary: '#a0a0a0',
-  muted: '#7a7a7a',
+  muted: '#7c7c7c',
   status: '#22c55e',
 }
 
