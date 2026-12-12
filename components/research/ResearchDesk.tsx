@@ -8,7 +8,7 @@ import { deskCards, lensFilters, research, worksFor } from '@/lib/research'
 import type { CardId, LensFilter } from '@/lib/research'
 import s from './ResearchDesk.module.css'
 
-const PREVIEW = 5
+const PREVIEW = 4
 
 function items(n: number) {
   return `${n} ${n === 1 ? 'item' : 'items'}`
@@ -50,18 +50,12 @@ export default function ResearchDesk() {
           <p className={s.query} aria-live="polite">{`query: lens = ${lens}`}</p>
           <ul className={s.works}>
             {shownWorks.map((w) => (
-              <li key={w.title} title={`${w.title} · ${w.meta} · ${w.status}`}>
-                {w.link ? (
-                  <a href={w.link} target="_blank" rel="noopener noreferrer" className={s.workTitle}>
-                    <span>{w.title}</span> ↗
-                  </a>
-                ) : (
-                  <span className={s.workTitle}><span>{w.title}</span></span>
-                )}
-                <span className={s.workMeta}>
-                  <span>{w.meta}</span>
-                  {' '}<span className={s.status}>{w.status}</span>
-                </span>
+              <li key={w.title}>
+                <div className={s.workHead}>
+                  <p className={s.workTitle} title={w.title}><TitleLink title={w.title} link={w.link} /></p>
+                  <span className={s.status}>{w.status}</span>
+                </div>
+                <p className={s.workMeta}>{w.meta}</p>
               </li>
             ))}
           </ul>
