@@ -2,12 +2,14 @@ import type { World } from './site'
 
 export type Lens = 'pharmacology' | 'genomics' | 'skin health' | 'technology'
 export type LensFilter = 'all' | 'publications' | Lens
-export type WorkStatus = 'published' | 'preprint' | 'in progress' | 'project'
+export type WorkStatus =
+  | 'published' | 'preprint' | 'in progress' | 'project'
+  | 'live' | 'proposal' | 'role' | 'vision' | 'venture' | 'essay'
 
 export interface Work {
   title: string
   meta: string
-  status?: WorkStatus
+  status: WorkStatus
   lenses: Lens[]
   link?: string
 }
@@ -81,49 +83,58 @@ const works: Work[] = [
   {
     title: 'CoGSAYR Africa',
     meta: 'Design Manager, LOC · spotlight talk, CoGSAYR Africa Summit 2026',
+    status: 'role',
     lenses: ['genomics'],
     link: 'https://bioinformaticsinstitute.africa/2026/01/31/strengthening-africas-genomics-ecosystem-abi-at-the-cogsayr-africa-summit-2026/',
   },
   {
     title: "Africa's first precision dermatology lab",
     meta: 'long-term vision · African populations are under 3% of global genomic data',
+    status: 'vision',
     lenses: ['genomics', 'skin health'],
   },
   {
     title: 'Skin outcomes initiative',
     meta: '2026 · this notebook',
+    status: 'in progress',
     lenses: ['skin health'],
   },
   {
     title: 'Precision',
     meta: 'dermatology care platform · 500+ users · 15+ dermatologists and clinics in 9 cities',
+    status: 'live',
     lenses: ['skin health', 'technology'],
     link: 'https://tryprecisioncare.com',
   },
   {
     title: 'Precision skin health data model',
     meta: 'proposal to collect 2,000 skin data sets · Oxford Africa Conference ISF 2025',
+    status: 'proposal',
     lenses: ['skin health', 'technology'],
   },
   {
     title: 'Neowel',
     meta: 'smart phototherapy device · co-founder and CMO',
+    status: 'venture',
     lenses: ['technology'],
   },
   {
     title: 'Ultinatals',
     meta: 'prenatal monitoring app · biodesign project, University of Lagos',
+    status: 'project',
     lenses: ['technology'],
   },
   {
     title: 'How digital wearables will improve precision in medicine',
     meta: 'essay · Medium · 2021',
+    status: 'essay',
     lenses: ['technology'],
     link: 'https://alex-eniola4.medium.com/digital-wearables-307819d3d671',
   },
   {
     title: 'Health-tech',
     meta: 'essay · Medium · 2021',
+    status: 'essay',
     lenses: ['technology'],
     link: 'https://alex-eniola4.medium.com/health-tech-9b6c878d0e3',
   },

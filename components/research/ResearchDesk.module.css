@@ -43,14 +43,15 @@
 .statLabel { margin-top: 4px; font-size: 11px; line-height: 1.5; color: var(--text-muted); }
 
 .works { list-style: none; }
-.works li { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 8px 0; white-space: nowrap; }
+.works li { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 6px 0; white-space: nowrap; }
 .works li + li { border-top: 1px dashed var(--border); }
-.workTitle { display: flex; gap: 6px; flex: 0 0 auto; max-width: 55%; color: var(--text-primary); }
-.workTitle span, .workMeta > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.workTitle { display: flex; gap: 6px; flex: 0 0 auto; align-items: baseline; max-width: 64%; line-height: 1.35; color: var(--text-primary); }
+.workTitle span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: normal; }
+.workMeta > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .workMeta { display: flex; align-items: baseline; gap: 10px; flex: 0 1 auto; min-width: 0; font-size: 12px; color: var(--text-muted); text-align: right; }
 .status { flex: none; padding: 0 6px; border: 1px solid var(--border); border-radius: 4px; font-size: 11px; line-height: 16px; }
 .more {
-  margin-top: 14px;
+  margin-top: 10px;
   background: none;
   border: 0;
   font: inherit;
@@ -62,8 +63,10 @@
 .more:hover { color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 768px) {
+  .more { margin-top: 14px; }
   .works li { display: block; padding: 10px 0; white-space: normal; }
-  .workTitle { display: block; max-width: none; }
+  .workTitle { display: block; max-width: none; line-height: inherit; }
+  .workTitle span { display: inline; }
   .workMeta { display: block; text-align: left; }
   .status { display: inline-block; white-space: nowrap; }
 }
