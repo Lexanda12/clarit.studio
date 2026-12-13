@@ -25,6 +25,15 @@ const files: ImpactFile[] = [
     tags: ['health', 'community'],
   },
   {
+    id: 'peoples-praxis',
+    name: 'peoples-praxis',
+    title: 'Peoples-Praxis',
+    meta: 'Technical lead, volunteer · UK public health charity (No. 1197471) · 2026 — now',
+    body: 'A remote mentoring programme pairing experienced public health professionals with early-career researchers, mostly in the Global South. Reaches 30+ countries with 100+ mentoring relationships. I co-built its new website with one other engineer, replacing a site nobody could maintain, and have led the technical work since it went live in August 2026: verifiable QR certificates for three courses, course application capture, hosting migration and secure website email.',
+    links: [{ label: 'peoples-praxis.org', href: 'https://www.peoples-praxis.org' }],
+    tags: ['health', 'education', 'community'],
+  },
+  {
     id: 'bloom',
     name: 'project-bloom',
     title: 'Project Bloom',
