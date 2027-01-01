@@ -70,6 +70,25 @@ const press = [
   { label: 'UNILAG', href: 'https://unilag.edu.ng/project-theia-wins-nithub-x-meta-hack-for-health-hackathon/' },
 ]
 
+const speaking = [
+  { title: 'TEDx CMUL', date: '2025', href: 'https://www.instagram.com/p/DI4JnftsUn_/' },
+  { title: 'Design Token', date: 'Apr 2025', href: 'https://youtu.be/nb-XrrN5Awc' },
+  { title: 'Live Design with me II', date: 'Apr 2025', href: 'https://youtu.be/Gtl9Q5S6PDE' },
+  { title: 'Live Design with me I', date: 'Apr 2025', href: 'https://youtu.be/y-C087A5fiM' },
+  { title: 'Design Excellence: My Journey as an Nbari Kinsman', date: 'Jan 2025' },
+  { title: 'User Stories & Project Scoping — XRI Mentorship', date: 'Sep 2024' },
+  { title: 'How to Excel in school while learning a skill or working', date: 'Oct 2023', href: 'https://drive.google.com/file/d/1K-R2i5bVwysfInhaNm-j5RLByDHyjYds/view?usp=sharing' },
+  { title: 'Effective Time Management for Medical Students', date: 'Sep 2023', href: 'https://drive.google.com/file/d/17V9S153wuSzjltTsiO8WHTXYpsbwsvcg/view?usp=sharing' },
+  { title: 'Advancing Medicine through XR — AR/VR Africa', date: 'May 2023' },
+  { title: 'Health Solutions at Futurize Fuel Africa Hackathon', date: 'Apr 2018' },
+]
+
+const spotlight = [
+  { label: 'instagram', href: 'https://www.instagram.com/eniola_alex4' },
+  { label: 'x', href: 'https://x.com/alex_eniola4' },
+  { label: 'linkedin', href: 'https://linkedin.com/in/eniolaalex' },
+]
+
 export default function AboutPage() {
   return (
     <div className={s.page}>
@@ -125,6 +144,37 @@ export default function AboutPage() {
             {press.map((p) => (
               <a key={p.href} className="pill" href={p.href} target="_blank" rel="noopener noreferrer">
                 {p.label} ↗
+              </a>
+            ))}
+          </dd>
+        </div>
+
+        <div className={s.row}>
+          <dt>speaking &amp; sessions</dt>
+          <dd>
+            <ul className={s.list}>
+              {speaking.map((session) => (
+                <li key={`${session.title}-${session.date}`}>
+                  {session.href ? (
+                    <a href={session.href} target="_blank" rel="noopener noreferrer">
+                      {session.title} ↗
+                    </a>
+                  ) : (
+                    session.title
+                  )}{' '}
+                  · {session.date}
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+
+        <div className={s.row}>
+          <dt>social media spotlight</dt>
+          <dd className={s.links}>
+            {spotlight.map((item) => (
+              <a key={item.href} className="pill" href={item.href} target="_blank" rel="noopener noreferrer">
+                {item.label} ↗
               </a>
             ))}
           </dd>
