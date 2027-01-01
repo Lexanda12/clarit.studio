@@ -2,6 +2,86 @@ export const metadata = {
   title: 'About — Eniola Alex',
 }
 
+const speakingSessions = [
+  {
+    title: 'TEDx CMUL',
+    date: '2025',
+    href: 'https://www.instagram.com/p/DI4JnftsUn_/',
+  },
+  {
+    title: 'Design Token',
+    date: 'Apr 2025',
+    href: 'https://youtu.be/nb-XrrN5Awc',
+  },
+  {
+    title: 'Live Design with me II',
+    date: 'Apr 2025',
+    href: 'https://youtu.be/Gtl9Q5S6PDE',
+  },
+  {
+    title: 'Live Design with me I',
+    date: 'Apr 2025',
+    href: 'https://youtu.be/y-C087A5fiM',
+  },
+  {
+    title: 'Design Excellence: My Journey as an Nbari Kinsman',
+    date: 'Jan 2025',
+  },
+  {
+    title: 'User Stories & Project Scoping — XRI Mentorship',
+    date: 'Sep 2024',
+  },
+  {
+    title: 'How to Excel in school while learning a skill or working',
+    date: 'Oct 2023',
+    href: 'https://drive.google.com/file/d/1K-R2i5bVwysfInhaNm-j5RLByDHyjYds/view?usp=sharing',
+  },
+  {
+    title: 'Effective Time Management for Medical Students',
+    date: 'Sep 2023',
+    href: 'https://drive.google.com/file/d/17V9S153wuSzjltTsiO8WHTXYpsbwsvcg/view?usp=sharing',
+  },
+  {
+    title: 'Advancing Medicine through XR — AR/VR Africa',
+    date: 'May 2023',
+  },
+  {
+    title: 'Health Solutions at Futurize Fuel Africa Hackathon',
+    date: 'Apr 2018',
+  },
+]
+
+const spotlights = [
+  {
+    label: 'Instagram ↗',
+    href: 'https://www.instagram.com/eniola_alex4',
+  },
+  {
+    label: 'X ↗',
+    href: 'https://x.com/alex_eniola4',
+  },
+  {
+    label: 'LinkedIn ↗',
+    href: 'https://linkedin.com/in/eniolaalex',
+  },
+]
+
+function SectionHeading({ children }: { children: string }) {
+  return (
+    <div
+      style={{
+        fontSize: '11px',
+        color: 'var(--text-muted)',
+        textTransform: 'uppercase',
+        letterSpacing: '0.08em',
+        marginBottom: '12px',
+      }}
+    >
+      {children}
+    </div>
+  )
+}
+
 export default function AboutPage() {
   return (
     <div style={{ padding: '40px 32px', maxWidth: '560px' }}>
@@ -70,17 +150,7 @@ export default function AboutPage() {
       </p>
 
       <div style={{ marginBottom: '48px' }}>
-        <div
-          style={{
-            fontSize: '11px',
-            color: 'var(--text-muted)',
-            textTransform: 'uppercase',
-            letterSpacing: '0.08em',
-            marginBottom: '12px',
-          }}
-        >
-          Recognition
-        </div>
+        <SectionHeading>Recognition</SectionHeading>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
           {[
             'Moonshot by Techcabal',
@@ -98,24 +168,75 @@ export default function AboutPage() {
         </div>
       </div>
 
-      <div>
-        <div
+      <div style={{ marginBottom: '48px' }}>
+        <SectionHeading>Speaking &amp; Sessions</SectionHeading>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          {speakingSessions.map((session) => (
+            <div
+              key={`${session.title}-${session.date}`}
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                gap: '16px',
+                fontSize: '13px',
+                color: 'var(--text-secondary)',
+              }}
+            >
+              {session.href ? (
+                <a
+                  href={session.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  {session.title} ↗
+                </a>
+              ) : (
+                <span>{session.title}</span>
+              )}
+              <span style={{ color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
+                {session.date}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div style={{ marginBottom: '48px' }}>
+        <SectionHeading>Social Media Spotlight</SectionHeading>
+        <p
           style={{
-            fontSize: '11px',
-            color: 'var(--text-muted)',
-            textTransform: 'uppercase',
-            letterSpacing: '0.08em',
+            fontSize: '13px',
+            color: 'var(--text-secondary)',
+            lineHeight: '1.75',
             marginBottom: '12px',
           }}
         >
-          Contact
+          Take a peek at what I&apos;ve been up to on social.
+        </p>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+          {spotlights.map((spotlight) => (
+            <a
+              key={spotlight.label}
+              href={spotlight.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ fontSize: '13px', color: 'var(--text-secondary)' }}
+            >
+              {spotlight.label}
+            </a>
+          ))}
         </div>
+      </div>
+
+      <div>
+        <SectionHeading>Contact</SectionHeading>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
           <a
-            href="mailto:alex@clarit.studio"
+            href="mailto:eniolaalex12@gmail.com"
             style={{ fontSize: '13px', color: 'var(--text-secondary)' }}
           >
-            alex@clarit.studio
+            eniolaalex12@gmail.com
           </a>
           <a
             href="https://linkedin.com/in/eniolaalex"
